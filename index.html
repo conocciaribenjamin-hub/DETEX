@@ -31,17 +31,20 @@
   <header class="head-main" id="headMain">
     <div class="container">
       <div class="head-row">
+        <!-- Menú móvil -->
         <button type="button" class="btn-utility d-md-none" id="mobileMenuOpen" aria-label="Menú">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M3 6h18M3 12h18M3 18h18"/>
           </svg>
         </button>
 
+        <!-- Logo DETEX -->
         <a href="#inicio" class="logo-link" aria-label="DETEX Inicio">
           <span class="logo-wordmark">DETEX</span>
           <span class="logo-tag">MAYORISTA</span>
         </a>
 
+        <!-- Navegación Desktop con Mega-Dropdown -->
         <nav class="nav-desktop d-none d-md-flex" aria-label="Navegación principal">
           <div class="nav-item-dropdown">
             <a href="#tienda" class="nav-link" data-filtro="">SHOP</a>
@@ -87,17 +90,30 @@
           </div>
         </nav>
 
+        <!-- Utilidades Derecha -->
         <div class="head-utilities">
           <button type="button" class="btn-utility" id="openSearchModal" aria-label="Buscador">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
           </button>
 
-          <a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20quisiera%20hacer%20una%20consulta%20mayorista." target="_blank" rel="noopener" class="btn-utility d-none d-md-inline-flex" aria-label="WhatsApp DETEX">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20quisiera%20hacer%20una%20consulta%20mayorista."
+             target="_blank"
+             rel="noopener"
+             class="btn-utility d-none d-md-inline-flex"
+             aria-label="WhatsApp DETEX">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
           </a>
 
           <button type="button" class="btn-utility cart-btn" id="openCartModal" aria-label="Carrito de compras">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 7h12l1 13H5L6 7z"/>
+              <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+            </svg>
             <span class="badge" id="cartBadge">0</span>
           </button>
         </div>
@@ -106,8 +122,11 @@
   </header>
 
   <main id="inicio">
+
+    <!-- 1. HERO SLIDER ESTILO TUSSY -->
     <section class="hero-slider" aria-label="Destacados de temporada">
       <div class="slider-track" id="heroSliderTrack">
+        <!-- Slide 1 -->
         <div class="hero-slide active">
           <div class="container hero-slide-grid">
             <div class="hero-slide-copy">
@@ -120,13 +139,23 @@
               </div>
             </div>
             <div class="hero-slide-trio">
-              <figure class="hero-card" data-open-product="x001"><img src="https://detex.grindcapital.me/media/remera-worren.webp" alt="Remera Worren"><figcaption><strong>Remera Worren</strong><span>$10.200</span></figcaption></figure>
-              <figure class="hero-card" data-open-product="x002"><img src="https://detex.grindcapital.me/media/chomba-worren.webp" alt="Chomba Worren"><figcaption><strong>Chomba Worren</strong><span>2 × $30.000</span></figcaption></figure>
-              <figure class="hero-card" data-open-product="x003"><img src="https://detex.grindcapital.me/media/jogger-cargo.webp" alt="Jogger Cargo"><figcaption><strong>Jogger Cargo</strong><span>$27.900</span></figcaption></figure>
+              <figure class="hero-card" data-open-product="x001">
+                <img src="https://detex.grindcapital.me/media/remera-worren.webp" alt="Remera Worren">
+                <figcaption><strong>Remera Worren</strong><span>$10.200</span></figcaption>
+              </figure>
+              <figure class="hero-card" data-open-product="x002">
+                <img src="https://detex.grindcapital.me/media/chomba-worren.webp" alt="Chomba Worren">
+                <figcaption><strong>Chomba Worren</strong><span>2 × $30.000</span></figcaption>
+              </figure>
+              <figure class="hero-card" data-open-product="x003">
+                <img src="https://detex.grindcapital.me/media/jogger-cargo.webp" alt="Jogger Cargo">
+                <figcaption><strong>Jogger Cargo</strong><span>$27.900</span></figcaption>
+              </figure>
             </div>
           </div>
         </div>
 
+        <!-- Slide 2 -->
         <div class="hero-slide">
           <div class="container hero-slide-grid">
             <div class="hero-slide-copy">
@@ -139,13 +168,23 @@
               </div>
             </div>
             <div class="hero-slide-trio">
-              <figure class="hero-card" data-open-product="x002"><img src="https://detex.grindcapital.me/media/chomba-worren.webp" alt="Chomba Worren Frente"><figcaption><strong>Chomba Worren</strong><span>$15.900 c/u</span></figcaption></figure>
-              <figure class="hero-card" data-open-product="x002"><img src="https://detex.grindcapital.me/media/chomba-worren-espalda.webp" alt="Chomba Worren Espalda"><figcaption><strong>Promo ×2</strong><span>$30.000 el par</span></figcaption></figure>
-              <figure class="hero-card" data-open-product="x004"><img src="https://detex.grindcapital.me/media/jean-clasico.webp" alt="Jean Clásico"><figcaption><strong>Jean Clásico</strong><span>$23.000</span></figcaption></figure>
+              <figure class="hero-card" data-open-product="x002">
+                <img src="https://detex.grindcapital.me/media/chomba-worren.webp" alt="Chomba Worren Frente">
+                <figcaption><strong>Chomba Worren</strong><span>$15.900 c/u</span></figcaption>
+              </figure>
+              <figure class="hero-card" data-open-product="x002">
+                <img src="https://detex.grindcapital.me/media/chomba-worren-espalda.webp" alt="Chomba Worren Espalda">
+                <figcaption><strong>Promo ×2</strong><span>$30.000 el par</span></figcaption>
+              </figure>
+              <figure class="hero-card" data-open-product="x004">
+                <img src="https://detex.grindcapital.me/media/jean-clasico.webp" alt="Jean Clásico">
+                <figcaption><strong>Jean Clásico</strong><span>$23.000</span></figcaption>
+              </figure>
             </div>
           </div>
         </div>
 
+        <!-- Slide 3 -->
         <div class="hero-slide">
           <div class="container hero-slide-grid">
             <div class="hero-slide-copy">
@@ -158,84 +197,384 @@
               </div>
             </div>
             <div class="hero-slide-trio">
-              <figure class="hero-card" data-open-product="x008"><img src="https://detex.grindcapital.me/media/wide-leg.webp" alt="Jean Wide Leg"><figcaption><strong>Jean Wide Leg</strong><span>$23.800</span></figcaption></figure>
-              <figure class="hero-card" data-open-product="x009"><img src="https://detex.grindcapital.me/media/blazer.webp" alt="Blazer"><figcaption><strong>Blazer</strong><span>$17.900</span></figcaption></figure>
-              <figure class="hero-card" data-open-product="x015"><img src="https://detex.grindcapital.me/media/baggy-nino.webp" alt="Jean Baggy Niño"><figcaption><strong>Jean Baggy Niño</strong><span>$21.200</span></figcaption></figure>
+              <figure class="hero-card" data-open-product="x008">
+                <img src="https://detex.grindcapital.me/media/wide-leg.webp" alt="Jean Wide Leg">
+                <figcaption><strong>Jean Wide Leg</strong><span>$23.800</span></figcaption>
+              </figure>
+              <figure class="hero-card" data-open-product="x009">
+                <img src="https://detex.grindcapital.me/media/blazer.webp" alt="Blazer">
+                <figcaption><strong>Blazer</strong><span>$17.900</span></figcaption>
+              </figure>
+              <figure class="hero-card" data-open-product="x015">
+                <img src="https://detex.grindcapital.me/media/baggy-nino.webp" alt="Jean Baggy Niño">
+                <figcaption><strong>Jean Baggy Niño</strong><span>$21.200</span></figcaption>
+              </figure>
             </div>
           </div>
         </div>
       </div>
+
       <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Anterior">‹</button>
       <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="Siguiente">›</button>
       <div class="slider-dots" id="sliderDots"></div>
     </section>
 
+    <!-- 2. NEW IN - DETEX (Grilla 4 columnas estilo Tussy) -->
     <section class="section-block" id="new-in">
       <div class="container">
         <h2 class="section-title">NEW IN - DETEX</h2>
-        <div class="product-grid" id="newInGrid"></div>
+        <div class="product-grid" id="newInGrid">
+          <!-- 8 ingresos destacados renderizados por app.js -->
+        </div>
       </div>
     </section>
 
+    <!-- 3. BANNERS FULL-BLEED 3 COLUMNAS ESTILO TUSSY -->
     <section class="banners-3col" aria-label="Categorías destacadas">
-      <a href="#tienda" class="banner-tile" data-filtro="hombre"><img src="https://detex.grindcapital.me/media/remera-worren.webp" alt="Hombre DETEX" loading="lazy"><div class="banner-overlay"><h3>hombre</h3></div></a>
-      <a href="#tienda" class="banner-tile" data-filtro="dama"><img src="https://detex.grindcapital.me/media/wide-leg.webp" alt="Dama DETEX" loading="lazy"><div class="banner-overlay"><h3>dama</h3></div></a>
-      <a href="#tienda" class="banner-tile" data-filtro="ninos"><img src="https://detex.grindcapital.me/media/baggy-nino.webp" alt="Niños y Accesorios DETEX" loading="lazy"><div class="banner-overlay"><h3>niños &amp; acc</h3></div></a>
+      <a href="#tienda" class="banner-tile" data-filtro="hombre">
+        <img src="https://detex.grindcapital.me/media/remera-worren.webp" alt="Hombre DETEX" loading="lazy">
+        <div class="banner-overlay">
+          <h3>hombre</h3>
+        </div>
+      </a>
+      <a href="#tienda" class="banner-tile" data-filtro="dama">
+        <img src="https://detex.grindcapital.me/media/wide-leg.webp" alt="Dama DETEX" loading="lazy">
+        <div class="banner-overlay">
+          <h3>dama</h3>
+        </div>
+      </a>
+      <a href="#tienda" class="banner-tile" data-filtro="ninos">
+        <img src="https://detex.grindcapital.me/media/baggy-nino.webp" alt="Niños y Accesorios DETEX" loading="lazy">
+        <div class="banner-overlay">
+          <h3>niños &amp; acc</h3>
+        </div>
+      </a>
     </section>
 
+    <!-- 4. CATÁLOGO COMPLETO INTERACTIVO (21 PRODUCTOS) -->
     <section class="section-block" id="tienda">
       <div class="container">
         <div class="catalog-head">
-          <div><h2 class="section-title text-left mb-1">CATÁLOGO MAYORISTA — DETEX</h2><p class="section-sub">Pasá el mouse por una prenda para ver la espalda. Precios mayoristas en pesos argentinos.</p></div>
+          <div>
+            <h2 class="section-title text-left mb-1">CATÁLOGO MAYORISTA — DETEX</h2>
+            <p class="section-sub">Pasá el mouse por una prenda para ver la espalda. Precios mayoristas en pesos argentinos.</p>
+          </div>
           <span class="results-counter" id="resultsCounter">Mostrando 21 de 21</span>
         </div>
+
+        <!-- Filtros, Buscador y Orden -->
         <div class="catalog-toolbar">
           <div class="chips" id="categoryChips" role="tablist" aria-label="Filtrar por colección"></div>
+
           <div class="toolbar-right">
-            <div class="inline-search"><input type="search" id="inlineSearch" placeholder="Buscar: jean, remera, blazer..." aria-label="Buscar prendas"><button type="button" id="clearInlineSearch" hidden aria-label="Limpiar búsqueda">×</button></div>
-            <select id="sortSelect" class="sort-select" aria-label="Ordenar productos"><option value="featured">Destacados</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option><option value="name-asc">A — Z</option></select>
+            <div class="inline-search">
+              <input type="search" id="inlineSearch" placeholder="Buscar: jean, remera, blazer..." aria-label="Buscar prendas">
+              <button type="button" id="clearInlineSearch" hidden aria-label="Limpiar búsqueda">×</button>
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="name-asc">A — Z</option>
+            </select>
           </div>
         </div>
+
         <div class="product-grid" id="catalogGrid"></div>
-        <div class="empty-catalog" id="emptyCatalog" hidden><p>No encontramos prendas con esa búsqueda.</p><button type="button" class="btn btn-outline" id="resetCatalogBtn">Ver las 21 prendas</button></div>
+
+        <div class="empty-catalog" id="emptyCatalog" hidden>
+          <p>No encontramos prendas con esa búsqueda.</p>
+          <button type="button" class="btn btn-outline" id="resetCatalogBtn">Ver las 21 prendas</button>
+        </div>
       </div>
     </section>
 
+    <!-- 5. CARRUSEL PROMO & LOOKBOOK HORIZONTAL -->
     <section class="section-block section-gray" id="promos">
       <div class="container">
-        <div class="promo-strip"><div><span class="label-inline">PROMO POR CANTIDAD</span><h2 class="promo-strip-title">Chomba Worren · 2 × $30.000</h2><p>Precio unitario $15.900. Llevando de a pares abonás $15.000 cada una (ahorrás $1.800 por par automáticamente en tu bolsa).</p></div><button type="button" class="btn btn-primary" data-open-product="x002">ELEGIR TALLES</button></div>
+        <div class="promo-strip">
+          <div>
+            <span class="label-inline">PROMO POR CANTIDAD</span>
+            <h2 class="promo-strip-title">Chomba Worren · 2 × $30.000</h2>
+            <p>Precio unitario $15.900. Llevando de a pares abonás $15.000 cada una (ahorrás $1.800 por par automáticamente en tu bolsa).</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-product="x002">ELEGIR TALLES</button>
+        </div>
+
         <h3 class="section-title mt-5">LOOKBOOK DE TEMPORADA</h3>
-        <div class="lookbook-carousel-wrap"><button type="button" class="carousel-btn carousel-prev" id="lookPrev" aria-label="Anterior">‹</button><div class="lookbook-carousel" id="lookbookCarousel"></div><button type="button" class="carousel-btn carousel-next" id="lookNext" aria-label="Siguiente">›</button></div>
+        <div class="lookbook-carousel-wrap">
+          <button type="button" class="carousel-btn carousel-prev" id="lookPrev" aria-label="Anterior">‹</button>
+          <div class="lookbook-carousel" id="lookbookCarousel">
+            <!-- Renderizado dinámico -->
+          </div>
+          <button type="button" class="carousel-btn carousel-next" id="lookNext" aria-label="Siguiente">›</button>
+        </div>
       </div>
     </section>
 
+    <!-- 6. CÓMO COMPRAR & PREGUNTAS FRECUENTES -->
     <section class="section-block" id="ayuda">
       <div class="container">
-        <div id="como-comprar"><h2 class="section-title">CÓMO COMPRAR EN DETEX</h2><div class="steps-grid"><div class="step-box"><span class="step-num">01</span><h3>Elegís tus prendas</h3><p>Mirá frente y espalda, consultá la guía de talles en centímetros y sumá tus prendas a la bolsa.</p></div><div class="step-box"><span class="step-num">02</span><h3>Armás tu pedido</h3><p>No hace falta registrarse. Podés combinar modelos, talles y categorías libremente.</p></div><div class="step-box"><span class="step-num">03</span><h3>Confirmás por WhatsApp</h3><p>Se genera el pedido completo listo para enviar al +54 9 351 706-6838. Confirmamos stock y abonás por transferencia.</p></div></div></div>
-        <div class="faq-wrapper" id="faq"><h2 class="section-title">PREGUNTAS FRECUENTES</h2><div class="faq-search-box"><input type="search" id="faqSearch" placeholder="Escribí tu duda (pago, talles, promo, horario)..." aria-label="Buscar en preguntas frecuentes"><div class="faq-instant-answer" id="faqInstantAnswer"></div></div><div class="faq-list" id="faqList"></div></div>
+        <div id="como-comprar">
+          <h2 class="section-title">CÓMO COMPRAR EN DETEX</h2>
+          <div class="steps-grid">
+            <div class="step-box">
+              <span class="step-num">01</span>
+              <h3>Elegís tus prendas</h3>
+              <p>Mirá frente y espalda, consultá la guía de talles en centímetros y sumá tus prendas a la bolsa.</p>
+            </div>
+            <div class="step-box">
+              <span class="step-num">02</span>
+              <h3>Armás tu pedido</h3>
+              <p>No hace falta registrarse. Podés combinar modelos, talles y categorías libremente.</p>
+            </div>
+            <div class="step-box">
+              <span class="step-num">03</span>
+              <h3>Confirmás por WhatsApp</h3>
+              <p>Se genera el pedido completo listo para enviar al +54 9 351 706-6838. Confirmamos stock y abonás por transferencia.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-wrapper" id="faq">
+          <h2 class="section-title">PREGUNTAS FRECUENTES</h2>
+          <div class="faq-search-box">
+            <input type="search" id="faqSearch" placeholder="Escribí tu duda (pago, talles, promo, horario)..." aria-label="Buscar en preguntas frecuentes">
+            <div class="faq-instant-answer" id="faqInstantAnswer"></div>
+          </div>
+          <div class="faq-list" id="faqList">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
       </div>
     </section>
+
   </main>
 
-  <section class="newsletter-bar"><div class="container newsletter-inner"><div><h3>UNITE A DETEX MAYORISTA</h3><p>Recibí novedades de ingresos, reposiciones y promos por cantidad.</p></div><form class="newsletter-form" id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Ingresá tu email..." required aria-label="Email"><button type="submit" class="btn btn-light">ENVIAR</button></form></div></section>
+  <!-- NEWSLETTER / CONSULTA RÁPIDA ESTILO TUSSY -->
+  <section class="newsletter-bar">
+    <div class="container newsletter-inner">
+      <div>
+        <h3>UNITE A DETEX MAYORISTA</h3>
+        <p>Recibí novedades de ingresos, reposiciones y promos por cantidad.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Ingresá tu email..." required aria-label="Email">
+        <button type="submit" class="btn btn-light">ENVIAR</button>
+      </form>
+    </div>
+  </section>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-col"><h4>Menú</h4><ul><li><a href="#tienda" data-filtro="">SHOP</a></li><li><a href="#new-in">NEW IN</a></li><li><a href="#tienda" data-filtro="hombre">HOMBRE</a></li><li><a href="#tienda" data-filtro="dama">DAMA</a></li><li><a href="#tienda" data-filtro="ninos">NIÑOS</a></li><li><a href="#tienda" data-filtro="accesorios">ACCESORIOS</a></li></ul></div><div class="footer-col"><h4>Ayuda</h4><ul><li><a href="#como-comprar">Cómo comprar</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#promos">Promo 2 × $30.000</a></li><li><button type="button" class="footer-link-btn" id="footerSizeGuideBtn">Guía de talles</button></li></ul></div><div class="footer-col"><h4>Contactános</h4><ul><li><a href="https://wa.me/5493517066838" target="_blank" rel="noopener">WhatsApp +54 9 351 706-6838</a></li><li><a href="mailto:detexmayorista@gmail.com">detexmayorista@gmail.com</a></li><li>Horario: 09:00 — 18:00 hs</li><li>Envíos a toda Argentina</li></ul></div><div class="footer-col"><h4>Seguinos &amp; Pedidos</h4><p class="footer-note">Sin pago online: te confirmamos stock y total por WhatsApp y abonás por transferencia bancaria.</p><div class="social-links"><a href="https://wa.me/5493517066838" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:detexmayorista@gmail.com">Email</a></div></div></div><div class="footer-bottom"><span>Copyright DETEX Indumentaria Mayorista - 2026. Todos los derechos reservados.</span><span>Precios en pesos argentinos (ARS), sujetos a confirmación de stock.</span></div></div></footer>
+  <!-- FOOTER BLANCO CON TIPOGRAFÍA MARRÓN ESTILO TUSSY -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Menú</h4>
+          <ul>
+            <li><a href="#tienda" data-filtro="">SHOP</a></li>
+            <li><a href="#new-in">NEW IN</a></li>
+            <li><a href="#tienda" data-filtro="hombre">HOMBRE</a></li>
+            <li><a href="#tienda" data-filtro="dama">DAMA</a></li>
+            <li><a href="#tienda" data-filtro="ninos">NIÑOS</a></li>
+            <li><a href="#tienda" data-filtro="accesorios">ACCESORIOS</a></li>
+          </ul>
+        </div>
 
-  <a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20quiero%20hacer%20una%20consulta%20mayorista." target="_blank" rel="noopener" class="btn-whatsapp" aria-label="Comunicate por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+        <div class="footer-col">
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="#como-comprar">Cómo comprar</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="#promos">Promo 2 × $30.000</a></li>
+            <li><button type="button" class="footer-link-btn" id="footerSizeGuideBtn">Guía de talles</button></li>
+          </ul>
+        </div>
 
+        <div class="footer-col">
+          <h4>Contactános</h4>
+          <ul>
+            <li><a href="https://wa.me/5493517066838" target="_blank" rel="noopener">WhatsApp +54 9 351 706-6838</a></li>
+            <li><a href="mailto:detexmayorista@gmail.com">detexmayorista@gmail.com</a></li>
+            <li>Horario: 09:00 — 18:00 hs</li>
+            <li>Envíos a toda Argentina</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Seguinos &amp; Pedidos</h4>
+          <p class="footer-note">Sin pago online: te confirmamos stock y total por WhatsApp y abonás por transferencia bancaria.</p>
+          <div class="social-links">
+            <a href="https://wa.me/5493517066838" target="_blank" rel="noopener" aria-label="WhatsApp DETEX">WhatsApp</a>
+            <a href="mailto:detexmayorista@gmail.com" aria-label="Email DETEX">Email</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright DETEX Indumentaria Mayorista - 2026. Todos los derechos reservados.</span>
+        <span>Precios en pesos argentinos (ARS), sujetos a confirmación de stock.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20quiero%20hacer%20una%20consulta%20mayorista."
+     target="_blank"
+     rel="noopener"
+     class="btn-whatsapp"
+     aria-label="Comunicate por WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-2.9.8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.4 3.9c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.5-.3-1.9-.9c-.3-.1-.5-.1-.6.1l-.9 1.1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.6l.5-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.4-.6-.4H8.6Z"/>
+    </svg>
+  </a>
+
+  <!-- MENÚ MÓVIL HAMBURGUESA -->
   <div class="modal-overlay" id="mobileMenuOverlay" hidden></div>
-  <aside class="mobile-drawer" id="mobileMenuDrawer" aria-hidden="true"><div class="drawer-head"><strong>MENÚ DETEX</strong><button type="button" class="close-btn" id="mobileMenuClose" aria-label="Cerrar menú">×</button></div><nav class="mobile-nav-list"><a href="#tienda" data-filtro="">VER TODO (21)</a><a href="#new-in">NEW IN</a><a href="#tienda" data-filtro="hombre">HOMBRE (7)</a><a href="#tienda" data-filtro="dama">DAMA (7)</a><a href="#tienda" data-filtro="ninos">NIÑOS (6)</a><a href="#tienda" data-filtro="accesorios">ACCESORIOS (1)</a><a href="#promos">PROMO 2 × $30.000</a><a href="#como-comprar">CÓMO COMPRAR</a><a href="#faq">PREGUNTAS FRECUENTES</a><a href="https://wa.me/5493517066838" target="_blank" rel="noopener">WHATSAPP MAYORISTA</a></nav></aside>
+  <aside class="mobile-drawer" id="mobileMenuDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>MENÚ DETEX</strong>
+      <button type="button" class="close-btn" id="mobileMenuClose" aria-label="Cerrar menú">×</button>
+    </div>
+    <nav class="mobile-nav-list">
+      <a href="#tienda" data-filtro="">VER TODO (21)</a>
+      <a href="#new-in">NEW IN</a>
+      <a href="#tienda" data-filtro="hombre">HOMBRE (7)</a>
+      <a href="#tienda" data-filtro="dama">DAMA (7)</a>
+      <a href="#tienda" data-filtro="ninos">NIÑOS (6)</a>
+      <a href="#tienda" data-filtro="accesorios">ACCESORIOS (1)</a>
+      <a href="#promos">PROMO 2 × $30.000</a>
+      <a href="#como-comprar">CÓMO COMPRAR</a>
+      <a href="#faq">PREGUNTAS FRECUENTES</a>
+      <a href="https://wa.me/5493517066838" target="_blank" rel="noopener">WHATSAPP MAYORISTA</a>
+    </nav>
+  </aside>
 
-  <div class="search-modal" id="searchModal" hidden><div class="search-modal-inner container"><div class="search-modal-top"><span>BUSCAR EN DETEX</span><button type="button" class="close-btn" id="closeSearchModal" aria-label="Cerrar buscador">×</button></div><input type="search" id="fullscreenSearchInput" placeholder="Escribí lo que buscás (ej: Worren, Jogger, Wide Leg, Blazer)..." autocomplete="off"><div class="search-suggestions-grid" id="searchSuggestionsGrid"></div></div></div>
+  <!-- BUSCADOR PANTALLA COMPLETA ESTILO TUSSY -->
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-modal-inner container">
+      <div class="search-modal-top">
+        <span>BUSCAR EN DETEX</span>
+        <button type="button" class="close-btn" id="closeSearchModal" aria-label="Cerrar buscador">×</button>
+      </div>
+      <input type="search" id="fullscreenSearchInput" placeholder="Escribí lo que buscás (ej: Worren, Jogger, Wide Leg, Blazer)..." autocomplete="off">
+      <div class="search-suggestions-grid" id="searchSuggestionsGrid"></div>
+    </div>
+  </div>
 
+  <!-- MODAL DETALLE DE PRODUCTO + GUÍA DE TALLES DETEX FIT -->
   <div class="modal-overlay" id="productModalOverlay" hidden></div>
-  <dialog class="product-dialog" id="productDialog" aria-label="Detalle del producto"><button type="button" class="close-btn dialog-close" id="closeProductDialog" aria-label="Cerrar">×</button><div class="dialog-grid"><div class="dialog-media"><div class="dialog-img-box"><img id="dialogImg" src="" alt=""><span class="dialog-view-badge" id="dialogViewBadge">FRENTE</span></div><div class="dialog-view-tabs"><button type="button" class="view-tab active" data-side="front">Frente</button><button type="button" class="view-tab" data-side="back">Espalda</button></div></div><div class="dialog-body"><span class="dialog-cat" id="dialogCat">CATEGORÍA</span><h2 id="dialogTitle">Producto</h2><div class="dialog-prices"><span class="dialog-price" id="dialogPrice">$0</span><span class="dialog-transfer-note" id="dialogTransferNote">Precio mayorista por transferencia bancaria</span></div><p class="dialog-desc" id="dialogDesc"></p><div class="dialog-sizes-wrap"><div class="sizes-header"><label>Talle: <strong id="dialogSizeLabel">Elegí un talle</strong></label><button type="button" class="fit-guide-link" id="openProductFitBtn">Guía de talles de esta prenda</button></div><div class="size-chips" id="dialogSizeChips"></div></div><div class="dialog-qty-row"><div class="qty-box"><button type="button" id="dialogQtyMinus" aria-label="Restar">−</button><input type="number" id="dialogQtyInput" value="1" min="1" max="99" aria-label="Cantidad"><button type="button" id="dialogQtyPlus" aria-label="Sumar">+</button></div><button type="button" class="btn btn-primary flex-1" id="dialogAddBtn">AGREGAR A LA BOLSA</button></div><p class="dialog-error" id="dialogError" aria-live="polite"></p></div></div></dialog>
+  <dialog class="product-dialog" id="productDialog" aria-label="Detalle del producto">
+    <button type="button" class="close-btn dialog-close" id="closeProductDialog" aria-label="Cerrar">×</button>
+    <div class="dialog-grid">
+      <div class="dialog-media">
+        <div class="dialog-img-box">
+          <img id="dialogImg" src="" alt="">
+          <span class="dialog-view-badge" id="dialogViewBadge">FRENTE</span>
+        </div>
+        <div class="dialog-view-tabs">
+          <button type="button" class="view-tab active" data-side="front">Frente</button>
+          <button type="button" class="view-tab" data-side="back">Espalda</button>
+        </div>
+      </div>
 
-  <dialog class="fit-dialog" id="fitDialog" aria-label="Guía de talles"><div class="fit-header"><div><small>DETEX · MEDIDAS EN CM</small><h3 id="fitTitle">Guía de talles</h3></div><button type="button" class="close-btn" id="closeFitDialog" aria-label="Cerrar guía">×</button></div><p class="fit-sub">Medidas aproximadas de la prenda apoyada en plano, en centímetros.</p><div class="fit-table-wrap"><table class="fit-table" id="fitTable"></table></div><details class="fit-help"><summary>¿Cómo comparo las medidas?</summary><p>Tomá una prenda tuya que te guste cómo queda, apoyala sobre una superficie plana sin estirarla y comparala con esta tabla.</p></details></dialog>
+      <div class="dialog-body">
+        <span class="dialog-cat" id="dialogCat">CATEGORÍA</span>
+        <h2 id="dialogTitle">Producto</h2>
 
+        <div class="dialog-prices">
+          <span class="dialog-price" id="dialogPrice">$0</span>
+          <span class="dialog-transfer-note" id="dialogTransferNote">Precio mayorista por transferencia bancaria</span>
+        </div>
+
+        <p class="dialog-desc" id="dialogDesc"></p>
+
+        <div class="dialog-sizes-wrap">
+          <div class="sizes-header">
+            <label>Talle: <strong id="dialogSizeLabel">Elegí un talle</strong></label>
+            <button type="button" class="fit-guide-link" id="openProductFitBtn">Guía de talles de esta prenda</button>
+          </div>
+          <div class="size-chips" id="dialogSizeChips"></div>
+        </div>
+
+        <div class="dialog-qty-row">
+          <div class="qty-box">
+            <button type="button" id="dialogQtyMinus" aria-label="Restar">−</button>
+            <input type="number" id="dialogQtyInput" value="1" min="1" max="99" aria-label="Cantidad">
+            <button type="button" id="dialogQtyPlus" aria-label="Sumar">+</button>
+          </div>
+          <button type="button" class="btn btn-primary flex-1" id="dialogAddBtn">AGREGAR A LA BOLSA</button>
+        </div>
+        <p class="dialog-error" id="dialogError" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL GUÍA DE TALLES INTERACTIVA (ESTILO TUSSY FIT) -->
+  <dialog class="fit-dialog" id="fitDialog" aria-label="Guía de talles">
+    <div class="fit-header">
+      <div>
+        <small>DETEX · MEDIDAS EN CM</small>
+        <h3 id="fitTitle">Guía de talles</h3>
+      </div>
+      <button type="button" class="close-btn" id="closeFitDialog" aria-label="Cerrar guía">×</button>
+    </div>
+    <p class="fit-sub">Medidas aproximadas de la prenda apoyada en plano, en centímetros.</p>
+    <div class="fit-table-wrap">
+      <table class="fit-table" id="fitTable"></table>
+    </div>
+    <details class="fit-help">
+      <summary>¿Cómo comparo las medidas?</summary>
+      <p>Tomá una prenda tuya que te guste cómo queda, apoyala sobre una superficie plana sin estirarla y comparala con esta tabla.</p>
+    </details>
+  </dialog>
+
+  <!-- CARRITO LATERAL ESTILO TUSSY -->
   <div class="modal-overlay" id="cartOverlay" hidden></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true"><div class="drawer-head"><h2>Tu bolsa mayorista (<span id="cartDrawerCount">0</span>)</h2><button type="button" class="close-btn" id="closeCartDrawer" aria-label="Cerrar bolsa">×</button></div><div class="wholesale-progress"><p id="wholesaleProgressMsg">Sumá 6 prendas surtidas para completar el mínimo mayorista.</p><div class="progress-track"><div class="progress-fill" id="wholesaleProgressFill" style="width: 0%;"></div></div></div><div class="cart-body" id="cartBody"></div><div class="cart-footer"><div class="cart-totals"><div class="cart-line"><span>Subtotal (sin envío)</span><span id="cartSubtotal">$0</span></div><div class="cart-line promo-discount" id="cartPromoRow" hidden><span>Promo 2 × $30.000 Chomba Worren</span><span id="cartPromoDiscount">-$0</span></div><div class="cart-line cart-total-final"><span>Total estimado</span><span id="cartTotal">$0</span></div></div><p class="cart-transfer-info">Sin pago online: te confirmamos stock y total por WhatsApp y abonás por <strong>transferencia bancaria</strong>.</p><button type="button" class="btn btn-primary btn-block" id="checkoutWaBtn">ENVIAR PEDIDO POR WHATSAPP</button><button type="button" class="btn-clear-cart" id="clearCartBtn">Vaciar bolsa</button></div></aside>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Tu bolsa mayorista (<span id="cartDrawerCount">0</span>)</h2>
+      <button type="button" class="close-btn" id="closeCartDrawer" aria-label="Cerrar bolsa">×</button>
+    </div>
 
+    <!-- Barra de progreso estilo Tussy -->
+    <div class="wholesale-progress">
+      <p id="wholesaleProgressMsg">Sumá 6 prendas surtidas para completar el mínimo mayorista.</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="wholesaleProgressFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="cart-body" id="cartBody"></div>
+
+    <div class="cart-footer">
+      <div class="cart-totals">
+        <div class="cart-line">
+          <span>Subtotal (sin envío)</span>
+          <span id="cartSubtotal">$0</span>
+        </div>
+        <div class="cart-line promo-discount" id="cartPromoRow" hidden>
+          <span>Promo 2 × $30.000 Chomba Worren</span>
+          <span id="cartPromoDiscount">-$0</span>
+        </div>
+        <div class="cart-line cart-total-final">
+          <span>Total estimado</span>
+          <span id="cartTotal">$0</span>
+        </div>
+      </div>
+
+      <p class="cart-transfer-info">
+        Sin pago online: te confirmamos stock y total por WhatsApp y abonás por <strong>transferencia bancaria</strong>.
+      </p>
+
+      <button type="button" class="btn btn-primary btn-block" id="checkoutWaBtn">
+        ENVIAR PEDIDO POR WHATSAPP
+      </button>
+      <button type="button" class="btn-clear-cart" id="clearCartBtn">Vaciar bolsa</button>
+    </div>
+  </aside>
+
+  <!-- NOTIFICACIÓN FLOTANTE AGREGADO -->
   <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
 
 </body>
