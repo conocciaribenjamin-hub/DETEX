@@ -14,41 +14,560 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- ENCABEZADO FIJO -->
   <header class="site-header" id="siteHeader">
-    <div class="header-topbar"><div class="container topbar-inner"><span class="topbar-schedule"><span class="status-dot" aria-hidden="true"></span>Horario de atención: Lun a Vie 08:30 – 18:00 hs · Sáb 09:00 – 13:00 hs</span><span class="topbar-promo">Promo destacada: <strong>2 × $30.000</strong> en Chomba Worren · Envíos a todo el país</span></div></div>
+    <div class="header-topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-schedule">
+          <span class="status-dot" aria-hidden="true"></span>
+          Horario de atención: Lun a Vie 08:30 – 18:00 hs · Sáb 09:00 – 13:00 hs
+        </span>
+        <span class="topbar-promo">
+          Promo destacada: <strong>2 × $30.000</strong> en Chomba Worren · Envíos a todo el país
+        </span>
+      </div>
+    </div>
+
     <div class="container header-main">
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
-      <a href="#inicio" class="brand-logo" aria-label="DETEX Inicio"><span class="logo-wordmark">DETEX</span><span class="logo-sub">MAYORISTA</span></a>
-      <nav class="main-nav" id="mainNav" aria-label="Navegación principal"><a href="#colecciones">Colecciones</a><a href="#catalogo">Catálogo</a><a href="#lookbook">Lookbook</a><a href="#como-comprar">Cómo comprar</a><a href="#faq">Preguntas</a></nav>
-      <div class="header-actions"><a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20quisiera%20consultar%20por%20compras%20mayoristas." target="_blank" rel="noopener noreferrer" class="header-wa-link">WhatsApp</a><button class="cart-trigger" id="cartTrigger" aria-label="Abrir bolsa de pedido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-label">Bolsa</span><span class="cart-count" id="cartCount">0</span></button></div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#inicio" class="brand-logo" aria-label="DETEX Inicio">
+        <span class="logo-wordmark">DETEX</span>
+        <span class="logo-sub">MAYORISTA</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#colecciones">Colecciones</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20quisiera%20consultar%20por%20compras%20mayoristas."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="header-wa-link">
+          WhatsApp
+        </a>
+        <button class="cart-trigger" id="cartTrigger" aria-label="Abrir bolsa de pedido">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="cart-label">Bolsa</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
+
   <main id="inicio">
-    <section class="hero-section"><div class="container hero-grid"><div class="hero-content"><p class="eyebrow">DROP OTOÑO / PRIMAVERA · VENTA MAYORISTA DIRECTA</p><h1 class="hero-title">Vestir bien,<br><em>al por mayor.</em></h1><p class="hero-subtitle">Indumentaria contemporánea curada para locales y revendedores de todo el país. Moldería propia, textiles nobles y precios competitivos sin intermediarios.</p><div class="hero-cta-group"><a href="#catalogo" class="btn btn-primary">Ver la colección</a><a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20quiero%20recibir%20asesoramiento%20sobre%20la%20colecci%C3%B3n%20mayorista." target="_blank" rel="noopener noreferrer" class="btn btn-outline">Escribinos<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></div><div class="hero-metrics"><div><strong>21</strong><span>Prendas en catálogo</span></div><div><strong>24 hs</strong><span>Despacho a todo el país</span></div><div><strong>Curva</strong><span>Talles S al XL / 38 al 46</span></div></div></div><div class="hero-featured"><div class="featured-header"><span class="eyebrow">SELECCIÓN EDITORIAL</span><span>3 Prendas Destacadas</span></div><div class="featured-grid" id="heroFeaturedGrid"><!-- Renderizado dinámico desde app.js --></div></div></div>
-      <div class="marquee-wrapper" aria-label="Información destacada mayorista"><div class="marquee-track"><div class="marquee-content"><span>DETEX INDUMENTARIA MAYORISTA</span><span class="sep">✦</span><span>PROMO CHOMBA WORREN 2 × $30.000</span><span class="sep">✦</span><span>ENVÍOS A TODO EL PAÍS EN 24 HS</span><span class="sep">✦</span><span>PAGO POR TRANSFERENCIA BANCARIA</span><span class="sep">✦</span><span>ATENCIÓN PERSONALIZADA VÍA WHATSAPP</span><span class="sep">✦</span></div><div class="marquee-content" aria-hidden="true"><span>DETEX INDUMENTARIA MAYORISTA</span><span class="sep">✦</span><span>PROMO CHOMBA WORREN 2 × $30.000</span><span class="sep">✦</span><span>ENVÍOS A TODO EL PAÍS EN 24 HS</span><span class="sep">✦</span><span>PAGO POR TRANSFERENCIA BANCARIA</span><span class="sep">✦</span><span>ATENCIÓN PERSONALIZADA VÍA WHATSAPP</span><span class="sep">✦</span></div></div></div>
+    <!-- HERO EDITORIAL -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">DROP OTOÑO / PRIMAVERA · VENTA MAYORISTA DIRECTA</p>
+          <h1 class="hero-title">Vestir bien,<br><em>al por mayor.</em></h1>
+          <p class="hero-subtitle">
+            Indumentaria contemporánea curada para locales y revendedores de todo el país.
+            Moldería propia, textiles nobles y precios competitivos sin intermediarios.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#catalogo" class="btn btn-primary">Ver la colección</a>
+            <a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20quiero%20recibir%20asesoramiento%20sobre%20la%20colecci%C3%B3n%20mayorista."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline">
+              Escribinos
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <strong>21</strong>
+              <span>Prendas en catálogo</span>
+            </div>
+            <div>
+              <strong>24 hs</strong>
+              <span>Despacho a todo el país</span>
+            </div>
+            <div>
+              <strong>Curva</strong>
+              <span>Talles S al XL / 38 al 46</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 PRENDAS DESTACADAS -->
+        <div class="hero-featured">
+          <div class="featured-header">
+            <span class="eyebrow">SELECCIÓN EDITORIAL</span>
+            <span>3 Prendas Destacadas</span>
+          </div>
+          <div class="featured-grid" id="heroFeaturedGrid">
+            <!-- Renderizado dinámico desde app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- MARQUESINA ANIMADA -->
+      <div class="marquee-wrapper" aria-label="Información destacada mayorista">
+        <div class="marquee-track">
+          <div class="marquee-content">
+            <span>DETEX INDUMENTARIA MAYORISTA</span>
+            <span class="sep">✦</span>
+            <span>PROMO CHOMBA WORREN 2 × $30.000</span>
+            <span class="sep">✦</span>
+            <span>ENVÍOS A TODO EL PAÍS EN 24 HS</span>
+            <span class="sep">✦</span>
+            <span>PAGO POR TRANSFERENCIA BANCARIA</span>
+            <span class="sep">✦</span>
+            <span>ATENCIÓN PERSONALIZADA VÍA WHATSAPP</span>
+            <span class="sep">✦</span>
+          </div>
+          <div class="marquee-content" aria-hidden="true">
+            <span>DETEX INDUMENTARIA MAYORISTA</span>
+            <span class="sep">✦</span>
+            <span>PROMO CHOMBA WORREN 2 × $30.000</span>
+            <span class="sep">✦</span>
+            <span>ENVÍOS A TODO EL PAÍS EN 24 HS</span>
+            <span class="sep">✦</span>
+            <span>PAGO POR TRANSFERENCIA BANCARIA</span>
+            <span class="sep">✦</span>
+            <span>ATENCIÓN PERSONALIZADA VÍA WHATSAPP</span>
+            <span class="sep">✦</span>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="collections-section" id="colecciones"><div class="container"><div class="section-heading"><div><p class="eyebrow">LÍNEAS DE PRODUCTO</p><h2>Colecciones por categoría</h2></div><p class="section-note">Seleccioná una línea para filtrar el catálogo mayorista en tiempo real.</p></div><div class="quick-cards-grid">
-      <button class="quick-card" data-category-jump="Hombre"><div class="quick-card-media"><img src="https://images.unsplash.com/photo-1788500304741-9feb49fb6237?auto=format&fit=crop&w=700&q=80" alt="Colección Hombre DETEX" loading="lazy"></div><div class="quick-card-body"><span class="quick-card-count" data-count-cat="Hombre">07 prendas</span><h3>Hombre</h3><span class="quick-card-link">Explorar línea →</span></div></button>
-      <button class="quick-card" data-category-jump="Dama"><div class="quick-card-media"><img src="https://images.unsplash.com/photo-1779400203247-932ffe3e6593?auto=format&fit=crop&w=700&q=80" alt="Colección Dama DETEX" loading="lazy"></div><div class="quick-card-body"><span class="quick-card-count" data-count-cat="Dama">06 prendas</span><h3>Dama</h3><span class="quick-card-link">Explorar línea →</span></div></button>
-      <button class="quick-card" data-category-jump="Niños"><div class="quick-card-media"><img src="https://images.unsplash.com/photo-1548047303-63a0e6c43de0?auto=format&fit=crop&w=700&q=80" alt="Colección Niños DETEX" loading="lazy"></div><div class="quick-card-body"><span class="quick-card-count" data-count-cat="Niños">04 prendas</span><h3>Niños</h3><span class="quick-card-link">Explorar línea →</span></div></button>
-      <button class="quick-card" data-category-jump="Accesorios"><div class="quick-card-media"><img src="https://images.unsplash.com/photo-1785103182029-3dd0a4e60368?auto=format&fit=crop&w=700&q=80" alt="Colección Accesorios DETEX" loading="lazy"></div><div class="quick-card-body"><span class="quick-card-count" data-count-cat="Accesorios">04 artículos</span><h3>Accesorios</h3><span class="quick-card-link">Explorar línea →</span></div></button>
-    </div></div></section>
-    <section class="catalog-section" id="catalogo"><div class="container"><div class="section-heading"><div><p class="eyebrow">LISTA MAYORISTA VIGENTE · PESOS ARGENTINOS (ARS)</p><h2>Catálogo completo</h2></div><p class="catalog-results-meta" id="catalogResultsMeta">Mostrando 21 de 21 prendas</p></div><div class="catalog-controls"><div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filtrar por categoría"><!-- Generado dinámicamente por app.js --></div><div class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="catalogSearch" placeholder="Buscar prenda (ej: Worren, Cargo, Jeans)..." aria-label="Buscar prendas en el catálogo"><button type="button" class="clear-search-btn" id="clearSearchBtn" hidden aria-label="Limpiar búsqueda">×</button></div></div><div class="product-grid" id="productGrid"><!-- Renderizado dinámico de los 21 productos --></div><div class="empty-state" id="emptyState" hidden><p>No encontramos prendas que coincidan con tu búsqueda.</p><button type="button" class="btn btn-outline" id="resetFiltersBtn">Ver todo el catálogo</button></div></div></section>
-    <section class="promo-banner-section"><div class="container"><div class="promo-banner"><div class="promo-banner-text"><span class="promo-tag">PROMOCIÓN MAYORISTA ACTIVA</span><h2>2 × $30.000 en <em>Chomba Worren</em></h2><p>Piqué de algodón peinado de alto gramaje. Combiná talles y colores a elección. Precio unitario regular $17.500 — llevando de a pares pagás $15.000 cada una.</p><div class="promo-actions"><button type="button" class="btn btn-light" id="openPromoProductBtn">Elegir talles y colores</button><span class="promo-note">Descuento aplicado automáticamente en tu bolsa al sumar 2 o más unidades.</span></div></div><div class="promo-banner-media"><img src="https://images.unsplash.com/photo-1589514721620-87cad05b04e6?auto=format&fit=crop&w=900&q=80" alt="Chomba Worren DETEX promoción 2 por 30.000" loading="lazy"></div></div></div></section>
-    <section class="lookbook-section" id="lookbook"><div class="container"><div class="section-heading"><div><p class="eyebrow">CAMPAÑA EDITORIAL</p><h2>Lookbook de temporada</h2></div><p class="section-note">Siluetas limpias pensadas para rotar todo el año en vidriera.</p></div><div class="lookbook-grid"><article class="lookbook-item lookbook-tall"><img src="https://images.unsplash.com/photo-1764698072685-f01c10bd2dca?auto=format&fit=crop&w=900&q=80" alt="Lookbook 01 Esenciales Worren" loading="lazy"><div class="lookbook-overlay"><span>LOOK 01 · HOMBRE</span><h3>Esenciales Worren &amp; Cargo</h3><button type="button" class="lookbook-link" data-open-product="1">Ver Remera Worren →</button></div></article><article class="lookbook-item"><img src="https://images.unsplash.com/photo-1776273920142-f30bceff0cf3?auto=format&fit=crop&w=900&q=80" alt="Lookbook 02 Sastrería Dama" loading="lazy"><div class="lookbook-overlay"><span>LOOK 02 · DAMA</span><h3>Sastrería Relajada</h3><button type="button" class="lookbook-link" data-open-product="8">Ver Blazer Sastrero →</button></div></article><article class="lookbook-item"><img src="https://images.unsplash.com/photo-1785611519682-2fd33e82eb43?auto=format&fit=crop&w=900&q=80" alt="Lookbook 03 Denim y Utilitario" loading="lazy"><div class="lookbook-overlay"><span>LOOK 03 · DENIM</span><h3>Utilitario &amp; Selvedge</h3><button type="button" class="lookbook-link" data-open-product="3">Ver Jogger Cargo →</button></div></article></div></div></section>
-    <section class="steps-section" id="como-comprar"><div class="container"><div class="section-heading"><div><p class="eyebrow">OPERATORIA MAYORISTA</p><h2>Cómo comprar en 3 pasos</h2></div><p class="section-note">Un proceso ágil, transparente y sin formularios interminables.</p></div><div class="steps-grid"><div class="step-card"><span class="step-number">01</span><h3>Armá tu selección</h3><p>Explorá el catálogo, elegí tus prendas, seleccioná talle y color desde cada ficha y sumalas a tu bolsa mayorista.</p></div><div class="step-card"><span class="step-number">02</span><h3>Enviá tu pedido</h3><p>Desde la bolsa lateral hacé clic en “Enviar pedido por WhatsApp”. Se generará el detalle completo con precios y promociones.</p></div><div class="step-card"><span class="step-number">03</span><h3>Transferencia y despacho</h3><p>Confirmamos stock en minutos, abonás por transferencia bancaria y despachamos en el día por expreso o correo a todo el país.</p></div></div></div></section>
-    <section class="faq-section" id="faq"><div class="container faq-layout"><div class="faq-intro"><p class="eyebrow">INFORMACIÓN ÚTIL</p><h2>Preguntas frecuentes</h2><p>Todo lo que necesitás saber sobre mínimos de compra, curvas de talles, medios de pago y despachos.</p><a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20tengo%20una%20consulta%20sobre%20ventas%20por%20mayor." target="_blank" rel="noopener noreferrer" class="btn btn-outline">Consultar por WhatsApp</a></div><div class="faq-accordion" id="faqAccordion">
-      <div class="faq-item"><button type="button" class="faq-question" aria-expanded="true"><span>¿Cuál es el mínimo de compra mayorista?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" style="max-height: 220px;"><p>El mínimo mayorista es de 6 prendas surtidas entre cualquier categoría, talle y color del catálogo. No es obligatorio llevar curva cerrada del mismo artículo.</p></div></div>
-      <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span>¿Qué medios de pago aceptan?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><p>Los precios publicados en la tienda corresponden a pago por <strong>transferencia bancaria o efectivo</strong> en nuestro showroom. También emitimos factura A o B según condición fiscal.</p></div></div>
-      <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span>¿Cómo funcionan los envíos al interior y AMBA?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><p>Despachamos dentro de las 24 hs hábiles posteriores a acreditarse el pago. Trabajamos con Andreani, Correo Argentino, Via Cargo y expresos de confianza a elección del cliente.</p></div></div>
-      <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span>¿Cómo se aplica la promoción 2 × $30.000 en Chomba Worren?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><p>Al sumar 2, 4, 6 o más unidades de Chomba Worren en tu bolsa (incluso combinando distintos talles o colores), el sistema calcula automáticamente el valor promocional de $30.000 por cada par.</p></div></div>
-      <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span>¿Cuál es el horario de atención y respuesta de pedidos?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><p>Atendemos de lunes a viernes de 08:30 a 18:00 hs y los sábados de 09:00 a 13:00 hs. Podés armar tu pedido en la web las 24 horas y lo procesamos apenas abre el equipo comercial.</p></div></div>
-    </div></div></section>
+
+    <!-- TARJETAS DE ACCESO RÁPIDO A COLECCIONES -->
+    <section class="collections-section" id="colecciones">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LÍNEAS DE PRODUCTO</p>
+            <h2>Colecciones por categoría</h2>
+          </div>
+          <p class="section-note">Seleccioná una línea para filtrar el catálogo mayorista en tiempo real.</p>
+        </div>
+
+        <div class="quick-cards-grid">
+          <button class="quick-card" data-category-jump="Hombre">
+            <div class="quick-card-media">
+              <img src="https://images.unsplash.com/photo-1788500304741-9feb49fb6237?auto=format&fit=crop&w=700&q=80" alt="Colección Hombre DETEX" loading="lazy">
+            </div>
+            <div class="quick-card-body">
+              <span class="quick-card-count" data-count-cat="Hombre">07 prendas</span>
+              <h3>Hombre</h3>
+              <span class="quick-card-link">Explorar línea →</span>
+            </div>
+          </button>
+
+          <button class="quick-card" data-category-jump="Dama">
+            <div class="quick-card-media">
+              <img src="https://images.unsplash.com/photo-1779400203247-932ffe3e6593?auto=format&fit=crop&w=700&q=80" alt="Colección Dama DETEX" loading="lazy">
+            </div>
+            <div class="quick-card-body">
+              <span class="quick-card-count" data-count-cat="Dama">06 prendas</span>
+              <h3>Dama</h3>
+              <span class="quick-card-link">Explorar línea →</span>
+            </div>
+          </button>
+
+          <button class="quick-card" data-category-jump="Niños">
+            <div class="quick-card-media">
+              <img src="https://images.unsplash.com/photo-1548047303-63a0e6c43de0?auto=format&fit=crop&w=700&q=80" alt="Colección Niños DETEX" loading="lazy">
+            </div>
+            <div class="quick-card-body">
+              <span class="quick-card-count" data-count-cat="Niños">04 prendas</span>
+              <h3>Niños</h3>
+              <span class="quick-card-link">Explorar línea →</span>
+            </div>
+          </button>
+
+          <button class="quick-card" data-category-jump="Accesorios">
+            <div class="quick-card-media">
+              <img src="https://images.unsplash.com/photo-1785103182029-3dd0a4e60368?auto=format&fit=crop&w=700&q=80" alt="Colección Accesorios DETEX" loading="lazy">
+            </div>
+            <div class="quick-card-body">
+              <span class="quick-card-count" data-count-cat="Accesorios">04 artículos</span>
+              <h3>Accesorios</h3>
+              <span class="quick-card-link">Explorar línea →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO INTERACTIVO (21 PRODUCTOS) -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LISTA MAYORISTA VIGENTE · PESOS ARGENTINOS (ARS)</p>
+            <h2>Catálogo completo</h2>
+          </div>
+          <p class="catalog-results-meta" id="catalogResultsMeta">Mostrando 21 de 21 prendas</p>
+        </div>
+
+        <!-- Barra de Buscador y Filtros -->
+        <div class="catalog-controls">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filtrar por categoría">
+            <!-- Generado dinámicamente por app.js -->
+          </div>
+
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input
+              type="search"
+              id="catalogSearch"
+              placeholder="Buscar prenda (ej: Worren, Cargo, Jeans)..."
+              aria-label="Buscar prendas en el catálogo">
+            <button type="button" class="clear-search-btn" id="clearSearchBtn" hidden aria-label="Limpiar búsqueda">×</button>
+          </div>
+        </div>
+
+        <!-- Grilla de Productos -->
+        <div class="product-grid" id="productGrid">
+          <!-- Renderizado dinámico de los 21 productos -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p>No encontramos prendas que coincidan con tu búsqueda.</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Ver todo el catálogo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER DE PROMOCIÓN -->
+    <section class="promo-banner-section">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-banner-text">
+            <span class="promo-tag">PROMOCIÓN MAYORISTA ACTIVA</span>
+            <h2>2 × $30.000 en <em>Chomba Worren</em></h2>
+            <p>
+              Piqué de algodón peinado de alto gramaje. Combiná talles y colores a elección.
+              Precio unitario regular $17.500 — llevando de a pares pagás $15.000 cada una.
+            </p>
+            <div class="promo-actions">
+              <button type="button" class="btn btn-light" id="openPromoProductBtn">Elegir talles y colores</button>
+              <span class="promo-note">Descuento aplicado automáticamente en tu bolsa al sumar 2 o más unidades.</span>
+            </div>
+          </div>
+          <div class="promo-banner-media">
+            <img src="https://images.unsplash.com/photo-1589514721620-87cad05b04e6?auto=format&fit=crop&w=900&q=80" alt="Chomba Worren DETEX promoción 2 por 30.000" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOOKBOOK DE TEMPORADA -->
+    <section class="lookbook-section" id="lookbook">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CAMPAÑA EDITORIAL</p>
+            <h2>Lookbook de temporada</h2>
+          </div>
+          <p class="section-note">Siluetas limpias pensadas para rotar todo el año en vidriera.</p>
+        </div>
+
+        <div class="lookbook-grid">
+          <article class="lookbook-item lookbook-tall">
+            <img src="https://images.unsplash.com/photo-1764698072685-f01c10bd2dca?auto=format&fit=crop&w=900&q=80" alt="Lookbook 01 Esenciales Worren" loading="lazy">
+            <div class="lookbook-overlay">
+              <span>LOOK 01 · HOMBRE</span>
+              <h3>Esenciales Worren &amp; Cargo</h3>
+              <button type="button" class="lookbook-link" data-open-product="1">Ver Remera Worren →</button>
+            </div>
+          </article>
+
+          <article class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1776273920142-f30bceff0cf3?auto=format&fit=crop&w=900&q=80" alt="Lookbook 02 Sastrería Dama" loading="lazy">
+            <div class="lookbook-overlay">
+              <span>LOOK 02 · DAMA</span>
+              <h3>Sastrería Relajada</h3>
+              <button type="button" class="lookbook-link" data-open-product="8">Ver Blazer Sastrero →</button>
+            </div>
+          </article>
+
+          <article class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1785611519682-2fd33e82eb43?auto=format&fit=crop&w=900&q=80" alt="Lookbook 03 Denim y Utilitario" loading="lazy">
+            <div class="lookbook-overlay">
+              <span>LOOK 03 · DENIM</span>
+              <h3>Utilitario &amp; Selvedge</h3>
+              <button type="button" class="lookbook-link" data-open-product="3">Ver Jogger Cargo →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUÍA DE COMPRA EN 3 PASOS -->
+    <section class="steps-section" id="como-comprar">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OPERATORIA MAYORISTA</p>
+            <h2>Cómo comprar en 3 pasos</h2>
+          </div>
+          <p class="section-note">Un proceso ágil, transparente y sin formularios interminables.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Armá tu selección</h3>
+            <p>Explorá el catálogo, elegí tus prendas, seleccioná talle y color desde cada ficha y sumalas a tu bolsa mayorista.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Enviá tu pedido</h3>
+            <p>Desde la bolsa lateral hacé clic en “Enviar pedido por WhatsApp”. Se generará el detalle completo con precios y promociones.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Transferencia y despacho</h3>
+            <p>Confirmamos stock en minutos, abonás por transferencia bancaria y despachamos en el día por expreso o correo a todo el país.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (ACORDEÓN) -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">INFORMACIÓN ÚTIL</p>
+          <h2>Preguntas frecuentes</h2>
+          <p>Todo lo que necesitás saber sobre mínimos de compra, curvas de talles, medios de pago y despachos.</p>
+          <a href="https://wa.me/5493517066838?text=Hola%20DETEX%2C%20tengo%20una%20consulta%20sobre%20ventas%20por%20mayor."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn-outline">
+            Consultar por WhatsApp
+          </a>
+        </div>
+
+        <div class="faq-accordion" id="faqAccordion">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>¿Cuál es el mínimo de compra mayorista?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" style="max-height: 220px;">
+              <p>El mínimo mayorista es de 6 prendas surtidas entre cualquier categoría, talle y color del catálogo. No es obligatorio llevar curva cerrada del mismo artículo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>¿Qué medios de pago aceptan?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Los precios publicados en la tienda corresponden a pago por <strong>transferencia bancaria o efectivo</strong> en nuestro showroom. También emitimos factura A o B según condición fiscal.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>¿Cómo funcionan los envíos al interior y AMBA?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Despachamos dentro de las 24 hs hábiles posteriores a acreditarse el pago. Trabajamos con Andreani, Correo Argentino, Via Cargo y expresos de confianza a elección del cliente.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>¿Cómo se aplica la promoción 2 × $30.000 en Chomba Worren?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Al sumar 2, 4, 6 o más unidades de Chomba Worren en tu bolsa (incluso combinando distintos talles o colores), el sistema calcula automáticamente el valor promocional de $30.000 por cada par.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>¿Cuál es el horario de atención y respuesta de pedidos?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Atendemos de lunes a viernes de 08:30 a 18:00 hs y los sábados de 09:00 a 13:00 hs. Podés armar tu pedido en la web las 24 horas y lo procesamos apenas abre el equipo comercial.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><span class="logo-wordmark">DETEX</span><p>Indumentaria mayorista de diseño atemporal. Calidad textil constante para acompañar el crecimiento de tu tienda.</p></div><div class="footer-col"><h4>Navegación</h4><ul><li><a href="#colecciones">Colecciones</a></li><li><a href="#catalogo">Catálogo (21 prendas)</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#como-comprar">Cómo comprar</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div><div class="footer-col"><h4>Contacto</h4><ul><li><a href="mailto:detexmayorista@gmail.com">detexmayorista@gmail.com</a></li><li><a href="https://wa.me/5493517066838" target="_blank" rel="noopener noreferrer">+54 9 351 706-6838</a></li><li>Córdoba Capital · Envíos a toda Argentina</li></ul></div><div class="footer-col"><h4>Horarios de atención</h4><ul><li>Lunes a Viernes: 08:30 – 18:00 hs</li><li>Sábados: 09:00 – 13:00 hs</li><li>Domingos y feriados: Cerrado</li></ul></div></div><div class="container footer-bottom"><p>© 2026 DETEX Indumentaria Mayorista. Todos los derechos reservados.</p><p>Precios expresados en Pesos Argentinos (ARS).</p></div></footer>
-  <div class="modal-backdrop" id="productModalBackdrop" hidden><div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle"><button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar detalle">×</button><div class="modal-media"><div class="modal-image-frame"><img id="modalProductImg" src="" alt=""><span class="view-pill" id="modalViewPill">Vista Frente</span></div><div class="modal-view-toggle" role="group" aria-label="Cambiar vista de la prenda"><button type="button" class="view-btn active" data-view="front">Frente</button><button type="button" class="view-btn" data-view="back">Espalda</button></div></div><div class="modal-info"><div class="modal-meta-top"><span class="eyebrow" id="modalProductCategory">CATEGORÍA</span><span class="modal-sku" id="modalProductSku">SKU-001</span></div><h2 id="modalProductTitle">Nombre de la prenda</h2><div class="modal-price-row"><span class="modal-price" id="modalProductPrice">$0</span><span class="modal-promo-badge" id="modalPromoBadge" hidden>Promo 2 × $30.000</span></div><p class="modal-description" id="modalProductDesc"></p><div class="modal-option-group"><label>Color: <strong id="modalSelectedColorLabel">-</strong></label><div class="swatch-list" id="modalColorSwatches"></div></div><div class="modal-option-group"><label>Talle: <strong id="modalSelectedSizeLabel">-</strong></label><div class="size-list" id="modalSizeButtons"></div></div><div class="modal-purchase-row"><div class="qty-stepper"><button type="button" id="modalQtyMinus" aria-label="Restar unidad">−</button><input type="number" id="modalQtyInput" value="1" min="1" max="99" aria-label="Cantidad"><button type="button" id="modalQtyPlus" aria-label="Sumar unidad">+</button></div><button type="button" class="btn btn-primary modal-add-btn" id="modalAddToCartBtn">Agregar a la bolsa</button></div></div></div></div>
-  <div class="drawer-backdrop" id="cartDrawerBackdrop" hidden></div><aside class="cart-drawer" id="cartDrawer" aria-label="Bolsa de pedido mayorista" aria-hidden="true"><div class="drawer-header"><div><p class="eyebrow">PEDIDO MAYORISTA</p><h3>Tu bolsa (<span id="drawerItemCount">0</span>)</h3></div><button type="button" class="drawer-close" id="cartCloseBtn" aria-label="Cerrar bolsa">×</button></div><div class="drawer-body" id="cartItemsContainer"><!-- Renderizado dinámico --></div><div class="drawer-footer" id="cartFooter"><div class="transfer-notice"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>Precios mayoristas válidos para <strong>pago por transferencia bancaria</strong> o efectivo. El costo de envío se coordina al confirmar el despacho.</p></div><div class="drawer-totals"><div class="total-line" id="subtotalRow"><span>Subtotal</span><span id="cartSubtotal">$0</span></div><div class="total-line promo-line" id="promoDiscountRow" hidden><span>Promo 2 × $30.000 Chomba Worren</span><span id="cartPromoDiscount">-$0</span></div><div class="total-line total-final"><span>Total estimado</span><span id="cartTotal">$0</span></div></div><a href="#" id="whatsappCheckoutBtn" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-checkout-btn">Enviar pedido por WhatsApp</a><button type="button" class="drawer-clear-btn" id="clearCartBtn">Vaciar bolsa</button></div></aside>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-wordmark">DETEX</span>
+        <p>Indumentaria mayorista de diseño atemporal. Calidad textil constante para acompañar el crecimiento de tu tienda.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#colecciones">Colecciones</a></li>
+          <li><a href="#catalogo">Catálogo (21 prendas)</a></li>
+          <li><a href="#lookbook">Lookbook</a></li>
+          <li><a href="#como-comprar">Cómo comprar</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:detexmayorista@gmail.com">detexmayorista@gmail.com</a></li>
+          <li><a href="https://wa.me/5493517066838" target="_blank" rel="noopener noreferrer">+54 9 351 706-6838</a></li>
+          <li>Córdoba Capital · Envíos a toda Argentina</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horarios de atención</h4>
+        <ul>
+          <li>Lunes a Viernes: 08:30 – 18:00 hs</li>
+          <li>Sábados: 09:00 – 13:00 hs</li>
+          <li>Domingos y feriados: Cerrado</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 DETEX Indumentaria Mayorista. Todos los derechos reservados.</p>
+      <p>Precios expresados en Pesos Argentinos (ARS).</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALLE DE PRODUCTO -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar detalle">×</button>
+
+      <div class="modal-media">
+        <div class="modal-image-frame">
+          <img id="modalProductImg" src="" alt="">
+          <span class="view-pill" id="modalViewPill">Vista Frente</span>
+        </div>
+        <div class="modal-view-toggle" role="group" aria-label="Cambiar vista de la prenda">
+          <button type="button" class="view-btn active" data-view="front">Frente</button>
+          <button type="button" class="view-btn" data-view="back">Espalda</button>
+        </div>
+      </div>
+
+      <div class="modal-info">
+        <div class="modal-meta-top">
+          <span class="eyebrow" id="modalProductCategory">CATEGORÍA</span>
+          <span class="modal-sku" id="modalProductSku">SKU-001</span>
+        </div>
+
+        <h2 id="modalProductTitle">Nombre de la prenda</h2>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalProductPrice">$0</span>
+          <span class="modal-promo-badge" id="modalPromoBadge" hidden>Promo 2 × $30.000</span>
+        </div>
+
+        <p class="modal-description" id="modalProductDesc"></p>
+
+        <div class="modal-option-group">
+          <label>Color: <strong id="modalSelectedColorLabel">-</strong></label>
+          <div class="swatch-list" id="modalColorSwatches"></div>
+        </div>
+
+        <div class="modal-option-group">
+          <label>Talle: <strong id="modalSelectedSizeLabel">-</strong></label>
+          <div class="size-list" id="modalSizeButtons"></div>
+        </div>
+
+        <div class="modal-purchase-row">
+          <div class="qty-stepper">
+            <button type="button" id="modalQtyMinus" aria-label="Restar unidad">−</button>
+            <input type="number" id="modalQtyInput" value="1" min="1" max="99" aria-label="Cantidad">
+            <button type="button" id="modalQtyPlus" aria-label="Sumar unidad">+</button>
+          </div>
+          <button type="button" class="btn btn-primary modal-add-btn" id="modalAddToCartBtn">
+            Agregar a la bolsa
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRITO LATERAL (DRAWER) -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Bolsa de pedido mayorista" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">PEDIDO MAYORISTA</p>
+        <h3>Tu bolsa (<span id="drawerItemCount">0</span>)</h3>
+      </div>
+      <button type="button" class="drawer-close" id="cartCloseBtn" aria-label="Cerrar bolsa">×</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="transfer-notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+        <p>Precios mayoristas válidos para <strong>pago por transferencia bancaria</strong> o efectivo. El costo de envío se coordina al confirmar el despacho.</p>
+      </div>
+
+      <div class="drawer-totals">
+        <div class="total-line" id="subtotalRow">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0</span>
+        </div>
+        <div class="total-line promo-line" id="promoDiscountRow" hidden>
+          <span>Promo 2 × $30.000 Chomba Worren</span>
+          <span id="cartPromoDiscount">-$0</span>
+        </div>
+        <div class="total-line total-final">
+          <span>Total estimado</span>
+          <span id="cartTotal">$0</span>
+        </div>
+      </div>
+
+      <a href="#" id="whatsappCheckoutBtn" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-checkout-btn">
+        Enviar pedido por WhatsApp
+      </a>
+      <button type="button" class="drawer-clear-btn" id="clearCartBtn">Vaciar bolsa</button>
+    </div>
+  </aside>
+
+  <!-- TOAST DE CONFIRMACIÓN -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="app.js"></script>
 </body>
 </html>
