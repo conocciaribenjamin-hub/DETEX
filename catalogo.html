@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#452b1a">
+  <title>Catálogo DETEX — Mayorista</title>
+  <style>
+    :root { color-scheme: light; --brown: #452b1a; --cream: #f7f3ef; --muted: #71665e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #24211f; font-family: Arial, Helvetica, sans-serif; background: #f2efec; }
+    .toolbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; gap: 12px; padding: 14px; background: var(--brown); }
+    .toolbar button, .toolbar a { border: 0; border-radius: 4px; padding: 11px 16px; background: white; color: var(--brown); font-weight: 700; text-decoration: none; cursor: pointer; }
+    .page { width: min(1120px, calc(100% - 32px)); margin: 28px auto; padding: 34px; background: white; }
+    header { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-bottom: 20px; border-bottom: 2px solid var(--brown); }
+    .brand { color: var(--brown); font-size: 34px; font-weight: 900; letter-spacing: 3px; }
+    .brand small { display: block; font-size: 11px; letter-spacing: 4px; }
+    .header-note { color: var(--muted); font-size: 12px; text-align: right; line-height: 1.6; }
+    h1 { margin: 26px 0 6px; color: var(--brown); font-size: 23px; }
+    .intro { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+    .category { margin: 28px 0 12px; padding-bottom: 7px; color: var(--brown); border-bottom: 1px solid #d8cec6; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .card { overflow: hidden; border: 1px solid #e8e1db; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+    .card img { display: block; width: 100%; height: 225px; object-fit: cover; background: var(--cream); }
+    .card-copy { padding: 11px 12px 13px; }
+    .card h3 { margin: 0 0 7px; font-size: 14px; line-height: 1.35; }
+    .price { color: var(--brown); font-size: 18px; font-weight: 800; }
+    .promo { display: block; margin-top: 5px; color: #8e3d25; font-size: 11px; font-weight: 700; }
+    .footnote { margin-top: 28px; padding-top: 14px; border-top: 1px solid #d8cec6; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    @media (max-width: 760px) { .page { padding: 22px 16px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .card img { height: 190px; } header { align-items: start; } .header-note { font-size: 10px; } }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toolbar { display: none !important; }
+      .page { width: auto; margin: 0; padding: 0; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .card img { height: 170px; }
+      .category { break-after: avoid; }
+      header { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">Guardar / imprimir como PDF</button>
+    <a href="index.html">Volver a la tienda</a>
+  </div>
+  <main class="page">
+    <header>
+      <div class="brand">DETEX<small>MAYORISTA</small></div>
+      <div class="header-note">Catálogo de indumentaria y accesorios<br>Precios en pesos argentinos (ARS)</div>
+    </header>
+    <h1>CATÁLOGO MAYORISTA</h1>
+    <p class="intro">Elegí tus modelos y consultá disponibilidad y stock por WhatsApp. Los precios pueden estar sujetos a confirmación.</p>
+
+    <h2 class="category">Hombre</h2>
+    <section class="grid" aria-label="Productos para hombre">
+      <article class="card"><img src="https://detex.grindcapital.me/media/remera-worren.webp" alt="Remera Worren"><div class="card-copy"><h3>Remera Worren</h3><div class="price">$10.200</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/chomba-worren.webp" alt="Chomba Worren"><div class="card-copy"><h3>Chomba Worren</h3><div class="price">$15.900 c/u</div><span class="promo">Promo: 2 por $30.000</span></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/jogger-cargo.webp" alt="Jogger Cargo"><div class="card-copy"><h3>Jogger Cargo</h3><div class="price">$27.900</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/jean-clasico.webp" alt="Jean Clásico"><div class="card-copy"><h3>Jean Clásico</h3><div class="price">$23.000</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/babucha-rustica.webp" alt="Babucha Algodón Rústica"><div class="card-copy"><h3>Babucha Algodón Rústica</h3><div class="price">$18.500</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/remera-talle-especial.webp" alt="Remera Talle Especial"><div class="card-copy"><h3>Remera Talle Especial</h3><div class="price">$13.600</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/bermuda-baggy.webp" alt="Bermuda Baggy"><div class="card-copy"><h3>Bermuda Baggy</h3><div class="price">$13.600</div></div></article>
+    </section>
+
+    <h2 class="category">Dama</h2>
+    <section class="grid" aria-label="Productos para dama">
+      <article class="card"><img src="https://detex.grindcapital.me/media/wide-leg.webp" alt="Jean Wide Leg"><div class="card-copy"><h3>Jean Wide Leg</h3><div class="price">$23.800</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/blazer.webp" alt="Blazer"><div class="card-copy"><h3>Blazer</h3><div class="price">$17.900</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/palazo-lino.webp" alt="Palazo Lino Dama"><div class="card-copy"><h3>Palazo Lino Dama</h3><div class="price">$13.300</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/wide-leg-especial.webp" alt="Jean Wide Leg Talle Especial"><div class="card-copy"><h3>Jean Wide Leg Talle Especial</h3><div class="price">$28.800</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/jean-importado.webp" alt="Jean Dama Importado Elastizado"><div class="card-copy"><h3>Jean Dama Importado Elastizado</h3><div class="price">$26.700</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/calza-lycra.webp" alt="Calza Lycra"><div class="card-copy"><h3>Calza Lycra</h3><div class="price">$7.700</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/top-breteles.webp" alt="Top Bretel Fino"><div class="card-copy"><h3>Top Bretel Fino</h3><div class="price">$6.300</div></div></article>
+    </section>
+
+    <h2 class="category">Niños</h2>
+    <section class="grid" aria-label="Productos para niños">
+      <article class="card"><img src="https://detex.grindcapital.me/media/baggy-nino.webp" alt="Jean Baggy Niño"><div class="card-copy"><h3>Jean Baggy Niño</h3><div class="price">$21.200</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/jogger-cargo-jeans.webp" alt="Jogger Cargo Jeans"><div class="card-copy"><h3>Jogger Cargo Jeans</h3><div class="price">$21.200</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/cortechino.webp" alt="Cortechino"><div class="card-copy"><h3>Cortechino</h3><div class="price">$18.000</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/remera-over.webp" alt="Remera Over"><div class="card-copy"><h3>Remera Over</h3><div class="price">$5.800</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/conjunto-lycra-nina.webp" alt="Conjunto de Lycra Niña"><div class="card-copy"><h3>Conjunto de Lycra Niña</h3><div class="price">$9.400</div></div></article>
+      <article class="card"><img src="https://detex.grindcapital.me/media/palazo-morley-nina.webp" alt="Palazo Morley Niña"><div class="card-copy"><h3>Palazo Morley Niña</h3><div class="price">$8.900</div></div></article>
+    </section>
+
+    <h2 class="category">Accesorios</h2>
+    <section class="grid" aria-label="Accesorios">
+      <article class="card"><img src="https://detex.grindcapital.me/media/gorra-ny.webp" alt="Gorra New York Yankees"><div class="card-copy"><h3>Gorra New York Yankees</h3><div class="price">$9.000</div></div></article>
+    </section>
+
+    <p class="footnote">DETEX Indumentaria Mayorista · Consultas y pedidos por WhatsApp: +54 9 351 706-6838 · Los precios están expresados en ARS y quedan sujetos a confirmación de stock. La promoción de Chomba Worren se aplica llevando de a pares.</p>
+  </main>
+</body>
+</html>
