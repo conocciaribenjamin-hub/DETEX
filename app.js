@@ -1,591 +1,532 @@
-/* ==========================================================================
-   DETEX — Sistema estilo Tussy con Catálogo Real Mayorista (21 prendas)
-   ========================================================================== */
+// Catálogo completo DETEX Mayorista (22 artículos con precios en ARS)
+const CATALOG = [
+  // HOMBRE
+  { id: 1, code: "DTX-H01", name: "Remera Worren", category: "Hombre", price: 10200, img: "img/remera-worren.webp", base: "Algodón peinado 24/1", corte: "Regular limpio", envio: "Despacho 24/48 hs" },
+  { id: 2, code: "DTX-H02", name: "Chomba Worren", category: "Hombre", price: 15900, promo: "Promo: 2 por $30.000", img: "img/chomba-worren.webp", base: "Piqué de algodón", corte: "Clásico con cuello tejido", envio: "Despacho 24/48 hs" },
+  { id: 3, code: "DTX-H03", name: "Jogger Cargo", category: "Hombre", price: 27900, img: "img/jogger-cargo.webp", base: "Gabardina / Rústico pesado", corte: "Cargo con puño elástico", envio: "Despacho 24/48 hs" },
+  { id: 4, code: "DTX-H04", name: "Jean Clásico", category: "Hombre", price: 23000, img: "img/jean-clasico.webp", base: "Denim 12 oz", corte: "Recto tradicional", envio: "Despacho 24/48 hs" },
+  { id: 5, code: "DTX-H05", name: "Babucha Algodón Rústica", category: "Hombre", price: 18500, img: "img/babucha-rustica.webp", base: "Algodón rústico premium", corte: "Relaxed fit", envio: "Despacho 24/48 hs" },
+  { id: 6, code: "DTX-H06", name: "Remera Talle Especial", category: "Hombre", price: 13600, img: "img/remera-talle-especial.webp", base: "Jersey algodón 24/1", corte: "Amplitud especial", envio: "Despacho 24/48 hs" },
+  { id: 7, code: "DTX-H07", name: "Bermuda Baggy", category: "Hombre", price: 13600, img: "img/bermuda-baggy.webp", base: "Denim / Gabardina", corte: "Baggy ancho", envio: "Despacho 24/48 hs" },
 
-const WA_NUMBER = "5493517066838";
+  // DAMA
+  { id: 8, code: "DTX-D01", name: "Jean Wide Leg", category: "Dama", price: 23800, img: "img/wide-leg.webp", base: "Denim rígido lavado", corte: "Pierna ancha tiro alto", envio: "Despacho 24/48 hs" },
+  { id: 9, code: "DTX-D02", name: "Blazer", category: "Dama", price: 17900, img: "img/blazer.webp", base: "Sastrero liviano", corte: "Estructurado moderno", envio: "Despacho 24/48 hs" },
+  { id: 10, code: "DTX-D03", name: "Palazo Lino Dama", category: "Dama", price: 13300, img: "img/palazo-lino.webp", base: "Mezcla lino fresco", corte: "Caída fluida amplia", envio: "Despacho 24/48 hs" },
+  { id: 11, code: "DTX-D04", name: "Jean Wide Leg Talle Especial", category: "Dama", price: 28800, img: "img/wide-leg-especial.webp", base: "Denim premium", corte: "Wide leg curvatura especial", envio: "Despacho 24/48 hs" },
+  { id: 12, code: "DTX-D05", name: "Jean Dama Importado Elastizado", category: "Dama", price: 26700, img: "img/jean-importado.webp", base: "Denim importado con spandex", corte: "Calce anatómico", envio: "Despacho 24/48 hs" },
+  { id: 13, code: "DTX-D06", name: "Calza Lycra", category: "Dama", price: 7700, img: "img/calza-lycra.webp", base: "Lycra de alta compresión", corte: "Tiro alto deportivo/urbano", envio: "Despacho 24/48 hs" },
+  { id: 14, code: "DTX-D07", name: "Top Bretel Fino", category: "Dama", price: 6300, img: "img/top-breteles.webp", base: "Algodón con lycra", corte: "Minimalista al cuerpo", envio: "Despacho 24/48 hs" },
 
-// Respaldo limpio si alguna imagen externa no carga
-function fallbackSVG(name, side = "Frente") {
-  const safe = String(name).replace(/[&<>]/g, "");
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"><rect width="100%" height="100%" fill="#f4f4f4"/><text x="50%" y="47%" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="24" fill="#452b1a">DETEX</text><text x="50%" y="52%" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#434242">${safe}</text><text x="50%" y="56%" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#888">${side.toUpperCase()}</text></svg>`
-  )}`;
+  // NIÑOS
+  { id: 15, code: "DTX-N01", name: "Jean Baggy Niño", category: "Niños", price: 21200, img: "img/baggy-nino.webp", base: "Denim resistente", corte: "Baggy juvenil", envio: "Despacho 24/48 hs" },
+  { id: 16, code: "DTX-N02", name: "Jogger Cargo Jeans", category: "Niños", price: 21200, img: "img/jogger-cargo-jeans.webp", base: "Denim lavado", corte: "Cargo con bolsillos laterales", envio: "Despacho 24/48 hs" },
+  { id: 17, code: "DTX-N03", name: "Cortechino", category: "Niños", price: 18000, img: "img/cortechino.webp", base: "Gabardina suave", corte: "Chino semi-ajustado", envio: "Despacho 24/48 hs" },
+  { id: 18, code: "DTX-N04", name: "Remera Over", category: "Niños", price: 5800, img: "img/remera-over.webp", base: "Algodón suave", corte: "Oversize cómodo", envio: "Despacho 24/48 hs" },
+  { id: 19, code: "DTX-N05", name: "Conjunto de Lycra Niña", category: "Niños", price: 9400, img: "img/conjunto-lycra-nina.webp", base: "Lycra flexible", corte: "2 piezas coordinadas", envio: "Despacho 24/48 hs" },
+  { id: 20, code: "DTX-N06", name: "Palazo Morley Niña", category: "Niños", price: 8900, img: "img/palazo-morley-nina.webp", base: "Morley acanalado", corte: "Pierna ancha liviana", envio: "Despacho 24/48 hs" },
+
+  // ACCESORIOS
+  { id: 21, code: "DTX-A01", name: "Gorra New York Yankees", category: "Accesorios", price: 9000, img: "img/gorra-ny.webp", base: "Gabardina estructurada", corte: "Visera curva regulable", envio: "Despacho 24/48 hs" }
+];
+
+const WHATSAPP_NUMBER = "5493517066838";
+const CATEGORIES = ["Todo", "Hombre", "Dama", "Niños", "Accesorios"];
+
+let activeCategory = "Todo";
+let bag = [];
+let currentProduct = null;
+let selectedSize = "S";
+let selectedQty = 1;
+
+const formatARS = (num) => "$" + num.toLocaleString("es-AR");
+
+// 1. Ocultar loader inicial suavemente
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hidden");
+  }, 550);
+});
+
+// 2. ESCENA 3D REAL EN THREE.JS (HERO)
+function initHero3D() {
+  const canvas = document.getElementById("heroCanvas");
+  if (!canvas || typeof THREE === "undefined") return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0.2, 6.2);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+
+  // Iluminación de estudio fotográfico
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+  keyLight.position.set(3.5, 5, 4.5);
+  keyLight.castShadow = true;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xff3b1f, 0.35);
+  rimLight.position.set(-4, 2, -3);
+  scene.add(rimLight);
+
+  // Grupo central 3D (Prenda esculpida proceduralmente)
+  const garmentGroup = new THREE.Group();
+  scene.add(garmentGroup);
+
+  const fabricPresets = [
+    { name: "JOGGER CARGO", price: "$27.900 ARS", color: 0x191919, accent: 0x333333, scaleY: 1.05 },
+    { name: "JEAN WIDE LEG", price: "$23.800 ARS", color: 0x243447, accent: 0x3a506b, scaleY: 1.12 },
+    { name: "BLAZER DAMA", price: "$17.900 ARS", color: 0x2b211c, accent: 0x452b1a, scaleY: 0.96 }
+  ];
+
+  // Torso / Prenda principal con relieve orgánico
+  const bodyGeo = new THREE.CylinderGeometry(0.95, 1.18, 2.35, 48, 32, false);
+  const posAttr = bodyGeo.attributes.position;
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i);
+    const y = posAttr.getY(i);
+    const z = posAttr.getZ(i);
+    // Aplanar profundidad para darle silueta de prenda real y pliegues suaves
+    const fold = Math.sin(y * 4.5 + x * 3.0) * 0.045;
+    posAttr.setZ(i, z * 0.42 + fold);
+  }
+  bodyGeo.computeVertexNormals();
+
+  const fabricMat = new THREE.MeshStandardMaterial({
+    color: fabricPresets[0].color,
+    roughness: 0.68,
+    metalness: 0.08
+  });
+
+  const torsoMesh = new THREE.Mesh(bodyGeo, fabricMat);
+  torsoMesh.castShadow = true;
+  garmentGroup.add(torsoMesh);
+
+  // Mangas / Bolsillos laterales en 3D
+  const sleeveGeo = new THREE.CylinderGeometry(0.28, 0.24, 1.35, 24);
+  const leftSleeve = new THREE.Mesh(sleeveGeo, fabricMat);
+  leftSleeve.position.set(-1.12, 0.35, 0);
+  leftSleeve.rotation.z = 0.38;
+  garmentGroup.add(leftSleeve);
+
+  const rightSleeve = new THREE.Mesh(sleeveGeo, fabricMat);
+  rightSleeve.position.set(1.12, 0.35, 0);
+  rightSleeve.rotation.z = -0.38;
+  garmentGroup.add(rightSleeve);
+
+  // Etiqueta roja DETEX flotante en relieve
+  const tagGeo = new THREE.BoxGeometry(0.42, 0.14, 0.06);
+  const tagMat = new THREE.MeshStandardMaterial({ color: 0xff3b1f, roughness: 0.3 });
+  const tagMesh = new THREE.Mesh(tagGeo, tagMat);
+  tagMesh.position.set(-0.38, 0.62, 0.48);
+  garmentGroup.add(tagMesh);
+
+  // Sombra elíptica suave en el piso (como en el video)
+  const floorGeo = new THREE.CircleGeometry(1.55, 48);
+  const floorMat = new THREE.MeshBasicMaterial({
+    color: 0x000000,
+    transparent: true,
+    opacity: 0.11
+  });
+  const floorShadow = new THREE.Mesh(floorGeo, floorMat);
+  floorShadow.rotation.x = -Math.PI / 2;
+  floorShadow.position.y = -1.65;
+  floorShadow.scale.set(1.15, 0.55, 1);
+  scene.add(floorShadow);
+
+  // Interacción con mouse / arrastre 360°
+  let isDragging = false;
+  let prevX = 0;
+  let targetRotY = 0.25;
+  let targetRotX = 0.05;
+
+  canvas.addEventListener("pointerdown", (e) => {
+    isDragging = true;
+    prevX = e.clientX;
+  });
+
+  window.addEventListener("pointerup", () => {
+    isDragging = false;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (isDragging) {
+      const delta = e.clientX - prevX;
+      targetRotY += delta * 0.012;
+      prevX = e.clientX;
+    } else {
+      const nx = (e.clientX / window.innerWidth) - 0.5;
+      const ny = (e.clientY / window.innerHeight) - 0.5;
+      targetRotX = ny * 0.28;
+      if (!isDragging) targetRotY += nx * 0.008;
+    }
+  });
+
+  // Cambio de prenda 3D en el Hero
+  document.querySelectorAll(".switch-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".switch-chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const preset = fabricPresets[Number(btn.dataset.garment)];
+      fabricMat.color.setHex(preset.color);
+      garmentGroup.scale.y = preset.scaleY;
+      targetRotY += Math.PI * 2;
+      document.getElementById("heroActiveName").textContent = preset.name;
+      document.getElementById("heroActivePrice").textContent = preset.price;
+    });
+  });
+
+  // Loop fluido a 60fps
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    const scrollY = window.scrollY;
+
+    // Flotación suave + respuesta al scroll
+    garmentGroup.position.y = Math.sin(t * 1.6) * 0.08 - Math.min(scrollY * 0.0015, 0.8);
+    garmentGroup.rotation.y += (targetRotY - garmentGroup.rotation.y) * 0.08;
+    garmentGroup.rotation.x += (targetRotX - garmentGroup.rotation.x) * 0.08;
+
+    const pulse = 1 - Math.sin(t * 1.6) * 0.06;
+    floorShadow.scale.set(1.15 * pulse, 0.55 * pulse, 1);
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
 }
 
-window.onImgErr = function (el, name, side) {
-  el.onerror = null;
-  el.src = fallbackSVG(name, side);
-};
+// 3. CANVAS 3D SECUNDARIO (ONDA TEXTIL EN TALLER)
+function initAtelierCanvas() {
+  const canvas = document.getElementById("atelierCanvas");
+  if (!canvas || typeof THREE === "undefined") return;
 
-// Catálogo real completo de 21 productos DETEX
-const PRODUCTS = [
-  { id: "x001", n: "Remera Worren", p: 10200, c: "hombre", nuevo: true, f: "https://detex.grindcapital.me/media/remera-worren.webp", e: "https://detex.grindcapital.me/media/remera-worren-espalda.webp", t: ["1", "2"], d: "Remera de algodón con estampa frontal. Colores surtidos.", guide: "REMERA" },
-  { id: "x002", n: "Chomba Worren", p: 15900, c: "hombre", nuevo: true, promo: "2 × $30.000", f: "https://detex.grindcapital.me/media/chomba-worren.webp", e: "https://detex.grindcapital.me/media/chomba-worren-espalda.webp", t: ["1", "2", "3"], d: "Chomba de piqué con cuello y puños en contraste. Promo: 2 × $30.000.", guide: "REMERA" },
-  { id: "x003", n: "Jogger Cargo", p: 27900, c: "hombre", nuevo: true, f: "https://detex.grindcapital.me/media/jogger-cargo.webp", e: "https://detex.grindcapital.me/media/jogger-cargo-espalda.webp", t: ["40", "42", "44"], d: "Jogger cargo de corte relajado, con bolsillos laterales y puño al tobillo.", guide: "PANTALON_NUM" },
-  { id: "x008", n: "Jean Wide Leg", p: 23800, c: "dama", nuevo: true, f: "https://detex.grindcapital.me/media/wide-leg.webp", e: "https://detex.grindcapital.me/media/wide-leg-espalda.webp", t: ["36", "38", "40", "42", "44", "46"], d: "Jean tiro alto de pierna ancha, largo completo.", guide: "DAMA_DENIM" },
-  { id: "x009", n: "Blazer", p: 17900, c: "dama", nuevo: true, f: "https://detex.grindcapital.me/media/blazer.webp", e: "https://detex.grindcapital.me/media/blazer-espalda.webp", t: ["2", "3", "4", "5"], d: "Blazer de solapa clásica, liviano. Varios colores.", guide: "SUPERIOR_NUM" },
-  { id: "x011", n: "Jean Wide Leg Talle Especial", p: 28800, c: "dama", nuevo: true, f: "https://detex.grindcapital.me/media/wide-leg-especial.webp", e: "https://detex.grindcapital.me/media/wide-leg-especial-espalda.webp", t: ["48", "50", "52", "54"], d: "El wide leg en talles especiales, tiro alto.", guide: "ESPECIAL_DENIM" },
-  { id: "x015", n: "Jean Baggy Niño", p: 21200, c: "ninos", nuevo: true, f: "https://detex.grindcapital.me/media/baggy-nino.webp", e: "https://detex.grindcapital.me/media/baggy-nino-espalda.webp", t: ["10", "12", "14"], d: "Jean baggy para chicos, corte amplio.", guide: "NINOS" },
-  { id: "x004", n: "Jean Clásico", p: 23000, c: "hombre", nuevo: false, f: "https://detex.grindcapital.me/media/jean-clasico.webp", e: "https://detex.grindcapital.me/media/jean-clasico-espalda.webp", t: ["38", "40", "42", "44", "46"], d: "Jean de corte recto, lavado azul. Básico de todos los días.", guide: "PANTALON_NUM" },
-  { id: "x005", n: "Babucha Algodón Rústica", p: 18500, c: "hombre", nuevo: false, f: "https://detex.grindcapital.me/media/babucha-rustica.webp", e: "https://detex.grindcapital.me/media/babucha-rustica-espalda.webp", t: ["2", "3", "4", "5"], d: "Babucha de algodón rústico, cintura con cordón y puño.", guide: "SUPERIOR_NUM" },
-  { id: "x006", n: "Remera Talle Especial", p: 13600, c: "hombre", nuevo: false, f: "https://detex.grindcapital.me/media/remera-talle-especial.webp", e: "https://detex.grindcapital.me/media/remera-talle-especial-espalda.webp", t: ["7", "8", "9", "10"], d: "Remera estampada en talles especiales.", guide: "REMERA" },
-  { id: "x007", n: "Bermuda Baggy", p: 13600, c: "hombre", nuevo: false, f: "https://detex.grindcapital.me/media/bermuda-baggy.webp", e: "https://detex.grindcapital.me/media/bermuda-baggy-espalda.webp", t: ["1", "2", "3", "4", "5"], d: "Bermuda de corte amplio, varios colores.", guide: "SUPERIOR_NUM" },
-  { id: "x010", n: "Palazo Lino Dama", p: 13300, c: "dama", nuevo: false, f: "https://detex.grindcapital.me/media/palazo-lino.webp", e: "https://detex.grindcapital.me/media/palazo-lino-espalda.webp", t: ["M", "L"], d: "Palazo de lino, fresco y de caída suelta.", guide: "DAMA_DENIM" },
-  { id: "x012", n: "Jean Dama Importado Elastizado", p: 26700, c: "dama", nuevo: false, f: "https://detex.grindcapital.me/media/jean-importado.webp", e: "https://detex.grindcapital.me/media/jean-importado-espalda.webp", t: ["48", "50", "52", "54"], d: "Jean importado elastizado que acompaña el cuerpo.", guide: "ESPECIAL_DENIM" },
-  { id: "x013", n: "Calza Lycra", p: 7700, c: "dama", nuevo: false, f: "https://detex.grindcapital.me/media/calza-lycra.webp", e: "https://detex.grindcapital.me/media/calza-lycra-espalda.webp", t: ["1", "2", "3", "4", "5", "6"], d: "Calza de lycra de tiro alto.", guide: "SUPERIOR_NUM" },
-  { id: "x014", n: "Top Bretel Fino", p: 6300, c: "dama", nuevo: false, f: "https://detex.grindcapital.me/media/top-breteles.webp", e: "https://detex.grindcapital.me/media/top-breteles-espalda.webp", t: ["85", "90", "95", "100"], d: "Top deportivo de bretel fino.", guide: "REMERA" },
-  { id: "x016", n: "Jogger Cargo Jeans", p: 21200, c: "ninos", nuevo: false, f: "https://detex.grindcapital.me/media/jogger-cargo-jeans.webp", e: "https://detex.grindcapital.me/media/jogger-cargo-jeans-espalda.webp", t: ["6", "8", "10", "12", "14"], d: "Jogger de jean con bolsillos cargo y puño.", guide: "NINOS" },
-  { id: "x017", n: "Cortechino", p: 18000, c: "ninos", nuevo: false, f: "https://detex.grindcapital.me/media/cortechino.webp", e: "https://detex.grindcapital.me/media/cortechino-espalda.webp", t: ["10", "12", "14"], d: "Pantalón corte chino. Solo en azul.", guide: "NINOS" },
-  { id: "x018", n: "Remera Over", p: 5800, c: "ninos", nuevo: false, f: "https://detex.grindcapital.me/media/remera-over.webp", e: "", t: ["4", "6", "8", "10", "12", "14"], d: "Remera oversize de algodón.", guide: "NINOS" },
-  { id: "x019", n: "Conjunto de Lycra Niña", p: 9400, c: "ninos", nuevo: false, f: "https://detex.grindcapital.me/media/conjunto-lycra-nina.webp", e: "", t: ["4", "6", "8", "10", "12", "14"], d: "Conjunto de remera y short de lycra.", guide: "NINOS" },
-  { id: "x020", n: "Palazo Morley Niña", p: 8900, c: "ninos", nuevo: false, f: "https://detex.grindcapital.me/media/palazo-morley-nina.webp", e: "", t: ["6", "8", "10", "12", "14", "16"], d: "Palazo de morley, cómodo y de caída suelta.", guide: "NINOS" },
-  { id: "x021", n: "Gorra New York Yankees", p: 9000, c: "accesorios", nuevo: false, f: "https://detex.grindcapital.me/media/gorra-ny.webp", e: "https://detex.grindcapital.me/media/gorra-ny-espalda.webp", t: ["Único"], d: "Gorra con visera curva y bordado frontal.", guide: "REMERA" }
-];
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / canvas.clientHeight, 0.1, 50);
+  camera.position.set(0, 1.6, 3.4);
+  camera.lookAt(0, 0, 0);
 
-// Tablas de medidas (DETEX Fit estilo Tussy Fit)
-const SIZE_GUIDES = {
-  REMERA: { cols: ["Talle", "Ancho (cm)", "Largo (cm)"], rows: [["1 / S", "52", "68"], ["2 / M", "55", "71"], ["3 / L", "58", "74"], ["XL", "61", "77"]] },
-  PANTALON_NUM: { cols: ["Talle", "Cintura (cm)", "Largo (cm)"], rows: [["38", "39", "101"], ["40", "41", "103"], ["42", "43", "105"], ["44", "45", "106"], ["46", "47", "108"]] },
-  DAMA_DENIM: { cols: ["Talle", "Cintura (cm)", "Cadera (cm)", "Largo (cm)"], rows: [["36", "34", "45", "102"], ["38", "36", "47", "103"], ["40", "38", "49", "104"], ["42", "40", "51", "105"], ["44", "42", "53", "106"], ["46", "44", "55", "107"]] },
-  ESPECIAL_DENIM: { cols: ["Talle", "Cintura (cm)", "Cadera (cm)", "Largo (cm)"], rows: [["48", "46", "57", "107"], ["50", "48", "59", "108"], ["52", "50", "61", "109"], ["54", "52", "63", "110"]] },
-  SUPERIOR_NUM: { cols: ["Talle", "Ancho (cm)", "Largo (cm)"], rows: [["1", "50", "66"], ["2", "53", "68"], ["3", "56", "71"], ["4", "59", "73"], ["5", "62", "75"]] },
-  NINOS: { cols: ["Talle", "Edad aprox.", "Largo (cm)"], rows: [["4", "3-4 años", "44"], ["6", "5-6 años", "48"], ["8", "7-8 años", "52"], ["10", "9-10 años", "56"], ["12", "11-12 años", "60"], ["14", "13-14 años", "64"], ["16", "15+ años", "68"]] }
-};
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-const FAQS = [
-  { p: "¿Cómo hago un pedido?", r: "Elegí la prenda, el talle y sumala a la bolsa. Al finalizar hacés clic en 'Enviar pedido por WhatsApp', se abre el chat con todo detallado y te confirmamos stock.", k: "pedido pedir comprar compra como hago bolsa carrito" },
-  { p: "¿Cómo se paga?", r: "No cobramos en la web. Cuando confirmamos el pedido por WhatsApp te pasamos los datos para transferir por transferencia bancaria y nos enviás el comprobante.", k: "pago pagar transferencia comprobante efectivo" },
-  { p: "¿Qué significa «2 × $30.000»?", r: "En Chomba Worren llevando de a pares pagás $30.000 cada dos unidades (el descuento se aplica automáticamente en tu bolsa).", k: "promo 2x oferta descuento chomba worren" },
-  { p: "¿Qué talles hay?", r: "Cada prenda muestra sus talles disponibles y podés abrir la Guía de talles en centímetros desde cada ficha.", k: "talle talles medida medidas guia" },
-  { p: "¿En qué horario atienden?", r: "De lunes a sábado de 09:00 a 18:00 hs. Fuera de horario podés enviar tu pedido igual y te respondemos apenas abrimos.", k: "horario hora abierto abren cierran atienden" }
-];
+  const light = new THREE.DirectionalLight(0xffffff, 1.3);
+  light.position.set(2, 4, 3);
+  scene.add(light);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
 
-const formatARS = (n) => "$" + Number(n).toLocaleString("es-AR");
+  const planeGeo = new THREE.PlaneGeometry(4.2, 3.2, 42, 42);
+  const planeMat = new THREE.MeshStandardMaterial({
+    color: 0x262626,
+    wireframe: true
+  });
+  const mesh = new THREE.Mesh(planeGeo, planeMat);
+  mesh.rotation.x = -Math.PI / 2.6;
+  scene.add(mesh);
 
-const state = {
-  cat: "",
-  search: "",
-  sort: "featured",
-  cart: JSON.parse(localStorage.getItem("detex_tussy_cart") || "[]"),
-  modalProd: null,
-  modalSide: "front",
-  modalSize: null
-};
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    const pos = planeGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      pos.setZ(i, Math.sin(x * 2.1 + t * 1.8) * 0.16 + Math.cos(y * 2.4 + t * 1.4) * 0.14);
+    }
+    pos.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+  animate();
+}
 
-const saveCart = () => localStorage.setItem("detex_tussy_cart", JSON.stringify(state.cart));
+// 4. RENDER DE FILTROS Y GRILLA CON TILT 3D EN CADA TARJETA
+function renderFilters() {
+  const container = document.getElementById("categoryFilters");
+  container.innerHTML = CATEGORIES.map((cat) => `
+    <button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">
+      ${cat}
+    </button>
+  `).join("");
 
-/* ==========================================================================
-   RENDER DE TARJETA DE PRODUCTO ESTILO TUSSY
-   ========================================================================== */
-function productCardHTML(p) {
-  const transferNote = p.promo
-    ? `Promo ${p.promo} llevando de a pares`
-    : `Precio mayorista por transferencia`;
+  container.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.cat;
+      renderFilters();
+      renderProducts();
+    });
+  });
+}
 
-  const backHTML = p.e
-    ? `<img class="img-back" src="${p.e}" alt="${p.n} espalda" loading="lazy" onerror="onImgErr(this, '${p.n}', 'Espalda')">`
-    : `<div class="back-spec-card"><small>DETEX</small><strong>${p.n}</strong><p>${p.d}</p><span>Talles: ${p.t.join(" · ")}</span></div>`;
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const filtered = activeCategory === "Todo"
+    ? CATALOG
+    : CATALOG.filter((item) => item.category === activeCategory);
 
-  return `
-    <article class="product-card" data-id="${p.id}">
-      <div class="item-image" data-open-product="${p.id}">
-        <img class="img-front" src="${p.f}" alt="${p.n} frente" loading="lazy" onerror="onImgErr(this, '${p.n}', 'Frente')">
-        ${backHTML}
-        <div class="labels-abs">
-          ${p.promo ? `<span class="label-pill label-promo">${p.promo}</span>` : (p.nuevo ? `<span class="label-pill">Nuevo</span>` : `<span></span>`)}
-          <span class="label-pill label-view"></span>
+  grid.innerHTML = filtered.map((item, idx) => `
+    <article class="product-card" data-id="${item.id}">
+      <div class="card-3d-wrap">
+        <div class="card-stage">
+          <span class="card-index">${String(idx + 1).padStart(2, "0")}</span>
+          ${item.promo ? `<span class="card-badge-promo">PROMO</span>` : ""}
+          <img
+            class="card-img"
+            src="${item.img}"
+            alt="${item.name}"
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="procedural-garment" style="display:none;">
+            <span>${item.code} · ${item.category}</span>
+            <strong>${item.name}</strong>
+            <span>${formatARS(item.price)}</span>
+          </div>
+          <div class="card-floor-shadow"></div>
         </div>
-      </div>
-      <div class="item-description">
-        <h3 class="item-name" data-open-product="${p.id}">${p.n}</h3>
-        <div class="item-price-row">
-          <span class="item-price">${formatARS(p.p)}</span>
+        <div class="card-meta">
+          <h3>${item.name}</h3>
+          <span class="card-price">${formatARS(item.price)}</span>
         </div>
-        <div class="item-transfer-highlight">${transferNote}</div>
-        <div class="item-sizes-note">Talles: ${p.t.join(" · ")}</div>
-        <button type="button" class="item-add-btn" data-quick-open="${p.id}">+ Agregar</button>
+        <div class="card-cat">${item.category} ${item.promo ? "· " + item.promo : ""}</div>
       </div>
     </article>
-  `;
-}
-
-function renderNewIn() {
-  const newProducts = PRODUCTS.slice(0, 8);
-  document.getElementById("newInGrid").innerHTML = newProducts.map(productCardHTML).join("");
-}
-
-function renderChips() {
-  const cats = [
-    { key: "", label: "Todo" },
-    { key: "hombre", label: "Hombre" },
-    { key: "dama", label: "Dama" },
-    { key: "ninos", label: "Niños" },
-    { key: "accesorios", label: "Accesorios" }
-  ];
-  document.getElementById("categoryChips").innerHTML = cats.map((c) => {
-    const count = c.key ? PRODUCTS.filter((p) => p.c === c.key).length : PRODUCTS.length;
-    const active = state.cat === c.key ? "activo" : "";
-    return `<button type="button" class="chip ${active}" data-filtro="${c.key}">${c.label} <sup>${count}</sup></button>`;
-  }).join("");
-}
-
-function renderCatalog() {
-  const term = state.search.trim().toLowerCase();
-  let list = PRODUCTS.filter((p) => {
-    const okCat = !state.cat || p.c === state.cat;
-    const okTerm = !term || p.n.toLowerCase().includes(term) || p.d.toLowerCase().includes(term) || p.c.toLowerCase().includes(term);
-    return okCat && okTerm;
-  });
-
-  if (state.sort === "price-asc") list = [...list].sort((a, b) => a.p - b.p);
-  if (state.sort === "price-desc") list = [...list].sort((a, b) => b.p - a.p);
-  if (state.sort === "name-asc") list = [...list].sort((a, b) => a.n.localeCompare(b.n));
-
-  document.getElementById("resultsCounter").textContent = `Mostrando ${list.length} de ${PRODUCTS.length}`;
-  const grid = document.getElementById("catalogGrid");
-  const empty = document.getElementById("emptyCatalog");
-
-  if (list.length === 0) {
-    grid.innerHTML = "";
-    empty.hidden = false;
-  } else {
-    empty.hidden = true;
-    grid.innerHTML = list.map(productCardHTML).join("");
-  }
-}
-
-function renderLookbook() {
-  const items = PRODUCTS.slice(0, 7);
-  document.getElementById("lookbookCarousel").innerHTML = items.map((p, i) => `
-    <figure class="look-card" data-open-product="${p.id}">
-      <img src="${p.f}" alt="${p.n}" loading="lazy" onerror="onImgErr(this, '${p.n}', 'Look')">
-      <div>
-        <strong>0${i + 1} · ${p.n}</strong>
-        <span>${formatARS(p.p)}</span>
-      </div>
-    </figure>
   `).join("");
-}
 
-function renderFAQs() {
-  document.getElementById("faqList").innerHTML = FAQS.map((f, idx) => `
-    <details class="faq-item" ${idx === 0 ? "open" : ""}>
-      <summary>${f.p}</summary>
-      <p>${f.r}</p>
-    </details>
-  `).join("");
-}
-
-/* ==========================================================================
-   MODAL PRODUCTO & GUÍA DE TALLES DETEX FIT
-   ========================================================================== */
-const productDialog = document.getElementById("productDialog");
-const fitDialog = document.getElementById("fitDialog");
-
-function openProductModal(id) {
-  const p = PRODUCTS.find((x) => x.id === id);
-  if (!p) return;
-
-  state.modalProd = p;
-  state.modalSide = "front";
-  state.modalSize = p.t.length === 1 ? p.t[0] : null;
-
-  document.getElementById("dialogCat").textContent = p.c.toUpperCase();
-  document.getElementById("dialogTitle").textContent = p.n;
-  document.getElementById("dialogPrice").textContent = formatARS(p.p);
-  document.getElementById("dialogTransferNote").textContent = p.promo
-    ? `Promoción activa: ${p.promo} llevando de a pares`
-    : "Precio mayorista por transferencia bancaria";
-  document.getElementById("dialogDesc").textContent = p.d;
-  document.getElementById("dialogQtyInput").value = 1;
-  document.getElementById("dialogError").textContent = "";
-
-  updateModalMedia();
-  renderModalSizes();
-  productDialog.showModal();
-}
-
-function updateModalMedia() {
-  const p = state.modalProd;
-  if (!p) return;
-  const img = document.getElementById("dialogImg");
-  const badge = document.getElementById("dialogViewBadge");
-  const isFront = state.modalSide === "front";
-
-  img.src = isFront || !p.e ? p.f : p.e;
-  img.alt = p.n;
-  img.onerror = () => onImgErr(img, p.n, isFront ? "Frente" : "Espalda");
-  badge.textContent = isFront ? "FRENTE" : (p.e ? "ESPALDA" : "FRENTE");
-
-  document.querySelectorAll(".view-tab").forEach((b) => {
-    b.classList.toggle("active", b.dataset.side === state.modalSide);
-  });
-}
-
-function renderModalSizes() {
-  const p = state.modalProd;
-  document.getElementById("dialogSizeLabel").textContent = state.modalSize || "Elegí un talle";
-  document.getElementById("dialogSizeChips").innerHTML = p.t.map((t) => `
-    <button type="button" class="size-chip ${t === state.modalSize ? "active" : ""}" data-size="${t}">${t}</button>
-  `).join("");
-}
-
-function openFitModal(guideKey = "REMERA", productName = "Guía general de talles") {
-  const g = SIZE_GUIDES[guideKey] || SIZE_GUIDES.REMERA;
-  document.getElementById("fitTitle").textContent = productName;
-  const table = document.getElementById("fitTable");
-  table.innerHTML = `
-    <thead><tr>${g.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
-    <tbody>${g.rows.map((r) => `<tr>${r.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody>
-  `;
-  fitDialog.showModal();
-}
-
-/* ==========================================================================
-   CARRITO LATERAL + PROMO 2 × $30.000 + BARRA PROGRESO + WHATSAPP
-   ========================================================================== */
-function calculateTotals() {
-  let subtotal = 0;
-  let units = 0;
-  let chombas = 0;
-  state.cart.forEach((it) => {
-    subtotal += it.p * it.qty;
-    units += it.qty;
-    if (it.id === "x002") chombas += it.qty;
-  });
-
-  // Promo 2 × $30.000 en Chomba Worren ($15.900 c/u => ahorro $1.800 por par)
-  const pairs = Math.floor(chombas / 2);
-  const discount = pairs * 1800;
-  return { subtotal, units, discount, total: subtotal - discount };
-}
-
-function renderCart() {
-  const { subtotal, units, discount, total } = calculateTotals();
-  document.getElementById("cartBadge").textContent = units;
-  document.getElementById("cartDrawerCount").textContent = units;
-
-  // Barra de progreso mínimo mayorista (6 prendas)
-  const minUnits = 6;
-  const pct = Math.min(100, Math.round((units / minUnits) * 100));
-  document.getElementById("wholesaleProgressFill").style.width = pct + "%";
-  document.getElementById("wholesaleProgressMsg").textContent =
-    units >= minUnits
-      ? "¡Genial! Ya alcanzaste el mínimo mayorista (6+ prendas)."
-      : `Estás a ${minUnits - units} ${minUnits - units === 1 ? "prenda" : "prendas"} del mínimo mayorista sugerido (6 u.).`;
-
-  const body = document.getElementById("cartBody");
-  if (state.cart.length === 0) {
-    body.innerHTML = `<div class="cart-empty-msg"><p>Tu bolsa está vacía.</p><p style="margin-top:6px;font-size:12px;">Elegí tus prendas del catálogo para armar el pedido.</p></div>`;
-  } else {
-    body.innerHTML = state.cart.map((it, idx) => `
-      <div class="cart-row-item">
-        <img src="${it.f}" alt="${it.n}" onerror="onImgErr(this, '${it.n}', 'Frente')">
-        <div class="cart-row-info">
-          <h4>${it.n}</h4>
-          <small>Talle: ${it.size}</small>
-          <div class="cart-row-bottom">
-            <div class="mini-qty">
-              <button type="button" data-cart-dec="${idx}">−</button>
-              <span>${it.qty}</span>
-              <button type="button" data-cart-inc="${idx}">+</button>
-            </div>
-            <strong>${formatARS(it.p * it.qty)}</strong>
-          </div>
-          <button type="button" class="remove-cart-btn" data-cart-del="${idx}">Eliminar</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  document.getElementById("cartSubtotal").textContent = formatARS(subtotal);
-  const promoRow = document.getElementById("cartPromoRow");
-  if (discount > 0) {
-    promoRow.hidden = false;
-    document.getElementById("cartPromoDiscount").textContent = "-" + formatARS(discount);
-  } else {
-    promoRow.hidden = true;
-  }
-  document.getElementById("cartTotal").textContent = formatARS(total);
-}
-
-function addToCart(prod, size, qty) {
-  const existing = state.cart.find((i) => i.id === prod.id && i.size === size);
-  if (existing) existing.qty += qty;
-  else state.cart.push({ id: prod.id, n: prod.n, p: prod.p, f: prod.f, size, qty });
-  saveCart();
-  renderCart();
-  showToast(`Agregado: ${qty} × ${prod.n} (Talle ${size})`);
-}
-
-function openCart() {
-  document.getElementById("cartOverlay").hidden = false;
-  document.getElementById("cartDrawer").classList.add("open");
-  document.getElementById("cartDrawer").setAttribute("aria-hidden", "false");
-}
-
-function closeCart() {
-  document.getElementById("cartDrawer").classList.remove("open");
-  document.getElementById("cartDrawer").setAttribute("aria-hidden", "true");
-  document.getElementById("cartOverlay").hidden = true;
-}
-
-let toastTimer = null;
-function showToast(msg) {
-  const el = document.getElementById("cartToast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
-}
-
-/* ==========================================================================
-   SLIDER HERO + BUSCADOR FULLSCREEN + EVENTOS
-   ========================================================================== */
-function initHeroSlider() {
-  const slides = document.querySelectorAll(".hero-slide");
-  const dotsWrap = document.getElementById("sliderDots");
-  let current = 0;
-
-  dotsWrap.innerHTML = Array.from(slides).map((_, i) =>
-    `<button type="button" class="slider-dot ${i === 0 ? "active" : ""}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`
-  ).join("");
-
-  function goTo(idx) {
-    current = (idx + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle("active", i === current));
-    dotsWrap.querySelectorAll(".slider-dot").forEach((d, i) => d.classList.toggle("active", i === current));
-  }
-
-  document.getElementById("sliderPrev").addEventListener("click", () => goTo(current - 1));
-  document.getElementById("sliderNext").addEventListener("click", () => goTo(current + 1));
-  dotsWrap.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-slide]");
-    if (btn) goTo(Number(btn.dataset.slide));
-  });
-
-  setInterval(() => goTo(current + 1), 6500);
-}
-
-function setupEvents() {
-  // Sticky shadow
-  window.addEventListener("scroll", () => {
-    document.getElementById("headMain").classList.toggle("scrolled", window.scrollY > 40);
-  }, { passive: true });
-
-  // Filtros desde header, dropdown, banners y chips
-  document.addEventListener("click", (e) => {
-    const f = e.target.closest("[data-filtro]");
-    if (f) {
-      state.cat = f.dataset.filtro || "";
-      renderChips();
-      renderCatalog();
-      document.getElementById("mobileMenuDrawer").classList.remove("open");
-      document.getElementById("mobileMenuOverlay").hidden = true;
-    }
-
-    const openProd = e.target.closest("[data-open-product], [data-quick-open]");
-    if (openProd) {
-      const id = openProd.dataset.openProduct || openProd.dataset.quickOpen;
-      document.getElementById("searchModal").hidden = true;
-      openProductModal(id);
-    }
-  });
-
-  // Buscador inline y orden
-  const inlineSearch = document.getElementById("inlineSearch");
-  const clearInlineSearch = document.getElementById("clearInlineSearch");
-  inlineSearch.addEventListener("input", () => {
-    state.search = inlineSearch.value;
-    clearInlineSearch.hidden = !state.search;
-    renderCatalog();
-  });
-  clearInlineSearch.addEventListener("click", () => {
-    inlineSearch.value = "";
-    state.search = "";
-    clearInlineSearch.hidden = true;
-    renderCatalog();
-  });
-  document.getElementById("sortSelect").addEventListener("change", (e) => {
-    state.sort = e.target.value;
-    renderCatalog();
-  });
-  document.getElementById("resetCatalogBtn").addEventListener("click", () => {
-    state.cat = "";
-    state.search = "";
-    inlineSearch.value = "";
-    clearInlineSearch.hidden = true;
-    renderChips();
-    renderCatalog();
-  });
-
-  // Lookbook scroll botones
-  const lookCarousel = document.getElementById("lookbookCarousel");
-  document.getElementById("lookPrev").addEventListener("click", () => lookCarousel.scrollBy({ left: -320, behavior: "smooth" }));
-  document.getElementById("lookNext").addEventListener("click", () => lookCarousel.scrollBy({ left: 320, behavior: "smooth" }));
-
-  // FAQ buscador inteligente
-  const faqSearch = document.getElementById("faqSearch");
-  const faqAnswer = document.getElementById("faqInstantAnswer");
-  faqSearch.addEventListener("input", () => {
-    const q = faqSearch.value.trim().toLowerCase();
-    if (!q) { faqAnswer.textContent = ""; return; }
-    const hit = FAQS.find((f) => f.p.toLowerCase().includes(q) || f.k.includes(q) || q.split(" ").some((w) => w.length > 2 && f.k.includes(w)));
-    faqAnswer.innerHTML = hit
-      ? `<strong>${hit.p}</strong><br>${hit.r}`
-      : `¿No encontraste tu respuesta? <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;">Escribinos por WhatsApp</a>.`;
-  });
-
-  // Buscador pantalla completa
-  const searchModal = document.getElementById("searchModal");
-  const fullInput = document.getElementById("fullscreenSearchInput");
-  const suggestionsGrid = document.getElementById("searchSuggestionsGrid");
-
-  function renderFullSearch(q = "") {
-    const term = q.trim().toLowerCase();
-    const hits = PRODUCTS.filter((p) => !term || p.n.toLowerCase().includes(term) || p.c.includes(term)).slice(0, 8);
-    suggestionsGrid.innerHTML = hits.map(productCardHTML).join("");
-  }
-
-  document.getElementById("openSearchModal").addEventListener("click", () => {
-    searchModal.hidden = false;
-    renderFullSearch("");
-    setTimeout(() => fullInput.focus(), 50);
-  });
-  document.getElementById("closeSearchModal").addEventListener("click", () => {
-    searchModal.hidden = true;
-  });
-  fullInput.addEventListener("input", () => renderFullSearch(fullInput.value));
-
-  // Menú móvil
-  document.getElementById("mobileMenuOpen").addEventListener("click", () => {
-    document.getElementById("mobileMenuOverlay").hidden = false;
-    document.getElementById("mobileMenuDrawer").classList.add("open");
-  });
-  const closeMobile = () => {
-    document.getElementById("mobileMenuDrawer").classList.remove("open");
-    document.getElementById("mobileMenuOverlay").hidden = true;
-  };
-  document.getElementById("mobileMenuClose").addEventListener("click", closeMobile);
-  document.getElementById("mobileMenuOverlay").addEventListener("click", closeMobile);
-
-  // Modal producto eventos
-  document.getElementById("closeProductDialog").addEventListener("click", () => productDialog.close());
-  productDialog.addEventListener("click", (e) => { if (e.target === productDialog) productDialog.close(); });
-
-  document.querySelectorAll(".view-tab").forEach((b) => b.addEventListener("click", () => {
-    state.modalSide = b.dataset.side;
-    updateModalMedia();
-  }));
-  document.getElementById("dialogSizeChips").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-size]");
-    if (!btn) return;
-    state.modalSize = btn.dataset.size;
-    document.getElementById("dialogError").textContent = "";
-    renderModalSizes();
-  });
-  document.getElementById("dialogQtyMinus").addEventListener("click", () => {
-    const inp = document.getElementById("dialogQtyInput");
-    inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
-  });
-  document.getElementById("dialogQtyPlus").addEventListener("click", () => {
-    const inp = document.getElementById("dialogQtyInput");
-    inp.value = Math.min(99, (parseInt(inp.value, 10) || 1) + 1);
-  });
-  document.getElementById("dialogAddBtn").addEventListener("click", () => {
-    if (!state.modalProd) return;
-    if (!state.modalSize) {
-      document.getElementById("dialogError").textContent = "Por favor elegí un talle antes de agregar.";
-      return;
-    }
-    const qty = Math.max(1, parseInt(document.getElementById("dialogQtyInput").value, 10) || 1);
-    addToCart(state.modalProd, state.modalSize, qty);
-    productDialog.close();
-    openCart();
-  });
-
-  // Guía de talles
-  document.getElementById("openProductFitBtn").addEventListener("click", () => {
-    if (state.modalProd) openFitModal(state.modalProd.guide, state.modalProd.n);
-  });
-  document.getElementById("openGlobalSizeGuide").addEventListener("click", (e) => {
-    e.preventDefault();
-    openFitModal("REMERA", "Guía general de talles DETEX");
-  });
-  document.getElementById("footerSizeGuideBtn").addEventListener("click", () => {
-    openFitModal("REMERA", "Guía general de talles DETEX");
-  });
-  document.getElementById("closeFitDialog").addEventListener("click", () => fitDialog.close());
-  fitDialog.addEventListener("click", (e) => { if (e.target === fitDialog) fitDialog.close(); });
-
-  // Carrito Drawer
-  document.getElementById("openCartModal").addEventListener("click", openCart);
-  document.getElementById("closeCartDrawer").addEventListener("click", closeCart);
-  document.getElementById("cartOverlay").addEventListener("click", closeCart);
-
-  document.getElementById("cartBody").addEventListener("click", (e) => {
-    const dec = e.target.closest("[data-cart-dec]");
-    const inc = e.target.closest("[data-cart-inc]");
-    const del = e.target.closest("[data-cart-del]");
-    if (dec) {
-      const i = Number(dec.dataset.cartDec);
-      state.cart[i].qty--;
-      if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
-      saveCart(); renderCart();
-    }
-    if (inc) {
-      const i = Number(inc.dataset.cartInc);
-      state.cart[i].qty++;
-      saveCart(); renderCart();
-    }
-    if (del) {
-      state.cart.splice(Number(del.dataset.cartDel), 1);
-      saveCart(); renderCart();
-    }
-  });
-
-  document.getElementById("clearCartBtn").addEventListener("click", () => {
-    state.cart = [];
-    saveCart();
-    renderCart();
-  });
-
-  document.getElementById("checkoutWaBtn").addEventListener("click", () => {
-    if (state.cart.length === 0) {
-      showToast("Tu bolsa está vacía. Agregá prendas primero.");
-      return;
-    }
-    const { subtotal, discount, total } = calculateTotals();
-    const lines = ["Hola *DETEX*! Quiero confirmar este pedido mayorista:", ""];
-    state.cart.forEach((it, idx) => {
-      lines.push(`${idx + 1}. *${it.n}* — Talle ${it.size} × ${it.qty} u. = ${formatARS(it.p * it.qty)}`);
+  // Tilt 3D interactivo al pasar el mouse sobre cada tarjeta
+  grid.querySelectorAll(".product-card").forEach((card) => {
+    const wrap = card.querySelector(".card-3d-wrap");
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      wrap.style.transform = `rotateX(${-y * 12}deg) rotateY(${x * 14}deg) translateY(-4px)`;
     });
-    lines.push("");
-    lines.push(`Subtotal: ${formatARS(subtotal)}`);
-    if (discount > 0) lines.push(`Promo 2 × $30.000 Chomba Worren: -${formatARS(discount)}`);
-    lines.push(`*Total estimado (Transferencia): ${formatARS(total)}*`);
-    lines.push("", "Sin pago online: quedo atento/a para confirmar stock y datos de transferencia.");
-
-    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
-  });
-
-  // Newsletter simulado por WhatsApp/Confirmación
-  document.getElementById("newsletterForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const mail = document.getElementById("newsletterEmail").value.trim();
-    if (!mail) return;
-    document.getElementById("newsletterEmail").value = "";
-    showToast(`¡Gracias! Registramos ${mail} para novedades DETEX.`);
+    card.addEventListener("mouseleave", () => {
+      wrap.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+    });
+    card.addEventListener("click", () => {
+      const product = CATALOG.find((p) => p.id === Number(card.dataset.id));
+      openProductModal(product);
+    });
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  initHeroSlider();
-  renderNewIn();
-  renderChips();
-  renderCatalog();
-  renderLookbook();
-  renderFAQs();
-  renderCart();
-  setupEvents();
+// 5. MODAL FICHA TÉCNICA DE PRENDA
+const modal = document.getElementById("garmentModal");
+
+function openProductModal(product) {
+  currentProduct = product;
+  selectedSize = "S";
+  selectedQty = 1;
+
+  document.getElementById("modalCode").textContent = `${product.code} · ${product.category.toUpperCase()}`;
+  document.getElementById("modalTitle").textContent = product.name;
+  document.getElementById("modalPrice").textContent = `${formatARS(product.price)} ARS`;
+  document.getElementById("modalPromo").textContent = product.promo || "";
+  document.getElementById("qtyValue").textContent = "1";
+
+  const preview = document.getElementById("modalPreview");
+  preview.classList.remove("flipped");
+  preview.innerHTML = `
+    <img src="${product.img}" alt="${product.name}"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="procedural-garment" style="display:none; width:100%; height:100%;">
+      <span>${product.code}</span>
+      <strong>${product.name}</strong>
+      <span>${formatARS(product.price)}</span>
+    </div>
+  `;
+
+  document.getElementById("modalSpecs").innerHTML = `
+    <div class="spec-row"><dt>BASE TEXTIL</dt><dd>${product.base}</dd></div>
+    <div class="spec-row"><dt>MOLDERÍA / CORTE</dt><dd>${product.corte}</dd></div>
+    <div class="spec-row"><dt>MODALIDAD</dt><dd>Venta Mayorista</dd></div>
+    <div class="spec-row"><dt>LOGÍSTICA</dt><dd>${product.envio}</dd></div>
+    <div class="spec-row"><dt>DISPONIBILIDAD</dt><dd>Sujeto a confirmación</dd></div>
+  `;
+
+  document.querySelectorAll(".size-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.size === "S");
+  });
+
+  modal.showModal();
+}
+
+document.querySelectorAll(".view-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".view-tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    const preview = document.getElementById("modalPreview");
+    preview.classList.toggle("flipped", tab.dataset.view === "back");
+  });
 });
+
+document.querySelectorAll(".size-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedSize = btn.dataset.size;
+  });
+});
+
+document.getElementById("qtyMinus").addEventListener("click", () => {
+  if (selectedQty > 1) {
+    selectedQty -= 1;
+    document.getElementById("qtyValue").textContent = selectedQty;
+  }
+});
+
+document.getElementById("qtyPlus").addEventListener("click", () => {
+  selectedQty += 1;
+  document.getElementById("qtyValue").textContent = selectedQty;
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", () => modal.close());
+
+document.getElementById("confirmAddBtn").addEventListener("click", () => {
+  if (!currentProduct) return;
+  const existing = bag.find((item) => item.id === currentProduct.id && item.size === selectedSize);
+  if (existing) {
+    existing.qty += selectedQty;
+  } else {
+    bag.push({ ...currentProduct, size: selectedSize, qty: selectedQty });
+  }
+  updateBagUI();
+  modal.close();
+  toggleDrawer(true);
+});
+
+// 6. CARRITO MAYORISTA Y ENVÍO A WHATSAPP
+const bagDrawer = document.getElementById("bagDrawer");
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+function toggleDrawer(open) {
+  bagDrawer.classList.toggle("open", open);
+  drawerBackdrop.classList.toggle("open", open);
+}
+
+document.getElementById("openBagBtn").addEventListener("click", () => toggleDrawer(true));
+document.getElementById("closeBagBtn").addEventListener("click", () => toggleDrawer(false));
+drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+
+function calculateItemSubtotal(item) {
+  // Promo especial Chomba Worren: 2 por $30.000
+  if (item.id === 2 && item.qty >= 2) {
+    const pairs = Math.floor(item.qty / 2);
+    const remainder = item.qty % 2;
+    return pairs * 30000 + remainder * item.price;
+  }
+  return item.qty * item.price;
+}
+
+function updateBagUI() {
+  const totalCount = bag.reduce((acc, item) => acc + item.qty, 0);
+  document.getElementById("bagCount").textContent = totalCount;
+
+  const bagItemsEl = document.getElementById("bagItems");
+  if (bag.length === 0) {
+    bagItemsEl.innerHTML = `<p style="color: var(--muted);">Tu pedido mayorista está vacío. Elegí prendas del catálogo.</p>`;
+    document.getElementById("bagTotal").textContent = "$0";
+    return;
+  }
+
+  let grandTotal = 0;
+  bagItemsEl.innerHTML = bag.map((item, idx) => {
+    const sub = calculateItemSubtotal(item);
+    grandTotal += sub;
+    return `
+      <div class="bag-item">
+        <div>
+          <strong>${item.name}</strong>
+          <div style="font-size: 10px; color: var(--muted);">Talle: ${item.size} · Cant: ${item.qty}</div>
+          <div style="font-size: 11px; margin-top: 2px;">${formatARS(sub)}</div>
+        </div>
+        <button class="bag-remove" data-idx="${idx}">QUITAR</button>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("bagTotal").textContent = `${formatARS(grandTotal)} ARS`;
+
+  bagItemsEl.querySelectorAll(".bag-remove").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      bag.splice(Number(btn.dataset.idx), 1);
+      updateBagUI();
+    });
+  });
+}
+
+document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+  if (bag.length === 0) return;
+  let total = 0;
+  const lines = bag.map((item) => {
+    const sub = calculateItemSubtotal(item);
+    total += sub;
+    return `• ${item.qty}x ${item.name} (${item.size}) — ${formatARS(sub)}`;
+  });
+
+  const text = encodeURIComponent(
+    `Hola DETEX! Quiero consultar stock y realizar este pedido mayorista:\n\n` +
+    lines.join("\n") +
+    `\n\nTotal estimado: ${formatARS(total)} ARS`
+  );
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+});
+
+// Formulario Banner Rojo -> WhatsApp
+document.getElementById("dropForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("clientContact").value.trim();
+  const text = encodeURIComponent(
+    `Hola DETEX! Soy ${name} y quiero sumarme a la lista prioritaria mayorista para recibir los próximos ingresos.`
+  );
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+});
+
+// 7. SCROLL REVEAL CON BLUR + CONTADOR DEL TALLER
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+const counterEl = document.getElementById("atelierCounter");
+let counted = false;
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting && !counted) {
+      counted = true;
+      let h = 0;
+      const timer = setInterval(() => {
+        h += 1;
+        counterEl.textContent = `${String(h).padStart(2, "0")}:00`;
+        if (h >= 14) clearInterval(timer);
+      }, 75);
+    }
+  });
+}, { threshold: 0.4 });
+counterObserver.observe(counterEl);
+
+// Inicializar todo
+initHero3D();
+initAtelierCanvas();
+renderFilters();
+renderProducts();
+updateBagUI();
