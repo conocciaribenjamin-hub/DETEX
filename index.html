@@ -231,12 +231,13 @@
   </aside>
   <div class="scrim" id="scrim"></div>
 
-  <!-- Scripts clásicos: dependencias primero, app inicializa Three.js y escena; la capa de scroll se conecta antes del primer frame de render. -->
+  <!-- Dependencias globales, aplicación, mejora de escena y control del RAF en ese orden. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
   <script src="./app.js?v=3"></script>
-  <script src="./scene-motion.js?v=1"></script>
+  <script src="./scene-motion.js?v=2"></script>
+  <script src="./render-loop.js?v=1"></script>
 </body>
 </html>
