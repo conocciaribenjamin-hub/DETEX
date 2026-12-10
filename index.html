@@ -3,224 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#F7F6F2" />
   <title>DETEX. — Archivo Mayorista & Estudio 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./style.css?v=3" />
 </head>
 <body>
-  <!-- Loader cinematográfico -->
-  <div class="loader" id="loader">
-    <div class="loader-inner">
-      <span class="loader-brand">DETEX.</span>
-      <span class="loader-sub">INICIALIZANDO ESTUDIO 3D · CÓRDOBA AR</span>
+  <!-- Curtain Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-content">
+      <span class="preloader-logo">DETEX.</span>
+      <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
+      <span class="preloader-meta">CARGANDO ESCENA WEBGL · 60 FPS</span>
     </div>
   </div>
 
-  <!-- Navegación fija -->
-  <header class="site-header">
-    <a href="#inicio" class="brand">DETEX.</a>
-    <nav class="main-nav">
-      <a href="#tienda">Catálogo (22)</a>
-      <a href="#taller">Taller</a>
-      <a href="#drop">Próximo Ingreso</a>
-      <a href="catalogo.html" target="_blank">PDF Imprimible</a>
+  <!-- Escena 3D Fija para Scrollytelling -->
+  <div class="webgl-stage" aria-hidden="true">
+    <canvas id="webglCanvas"></canvas>
+  </div>
+
+  <!-- Header Minimalista -->
+  <header class="header">
+    <a href="#acto-hero" class="logo">DETEX.</a>
+    <nav class="nav">
+      <a href="#acto-manifiesto">Manifiesto</a>
+      <a href="#acto-tienda">Tienda (22)</a>
+      <a href="#acto-taller">Taller</a>
+      <a href="catalogo.html" target="_blank">Catálogo PDF</a>
     </nav>
-    <button class="bag-trigger" id="openBagBtn" aria-label="Abrir pedido">
-      PEDIDO (<span id="bagCount">0</span>)
+    <button class="bag-btn" id="openBagBtn">
+      BOLSA (<span id="bagCount">0</span>)
     </button>
   </header>
 
-  <!-- HERO 3D CON THREE.JS -->
-  <section class="hero" id="inicio">
-    <canvas id="heroCanvas"></canvas>
+  <main id="smooth-content">
+    <!-- ACTO I: HERO EDITORIAL -->
+    <section class="panel hero-panel" id="acto-hero">
+      <div class="hero-grid">
+        <div class="hero-left gs-reveal">
+          <span class="tag-mono">01 / EDICIÓN MAYORISTA · CÓRDOBA</span>
+          <h1 class="hero-title">
+            Siluetas limpias,<br>gramaje pesado<br>y <em>stock real</em>.
+          </h1>
+          <a href="#acto-tienda" class="editorial-link">Explorar colección ↓</a>
+        </div>
 
-    <div class="hero-overlay">
-      <div class="hero-col left reveal">
-        <span class="mono-label">01 / MAYORISTA · TEMPORADA ACTUAL</span>
-        <h1 class="hero-statement">
-          Moldería precisa, textiles pesados y abastecimiento directo.
-        </h1>
-        <div class="hero-links">
-          <a href="#tienda" class="link-underline">Explorar las 22 piezas ↓</a>
+        <div class="hero-spacer"></div>
+
+        <div class="hero-right gs-reveal">
+          <div class="hud-block">
+            <span class="tag-mono">PIEZA EN ESCENA</span>
+            <strong class="hud-name" id="hudGarmentName">JOGGER CARGO</strong>
+            <span class="hud-price" id="hudGarmentPrice">$27.900 ARS</span>
+          </div>
+          <div class="material-pills" id="materialPills">
+            <button class="pill active" data-preset="0">01 NEGRO CARBÓN</button>
+            <button class="pill" data-preset="1">02 DENIM ÍNDIGO</button>
+            <button class="pill" data-preset="2">03 CRUDO TALLER</button>
+          </div>
         </div>
       </div>
 
-      <div class="hero-center-hud">
-        <span class="hud-pill" id="activeGarmentBadge">VISTA 3D INTERACTIVA · ARRASTRÁ PARA ROTAR</span>
+      <div class="hero-bottom-bar">
+        <span>ARRASTRÁ PARA ROTAR 360°</span>
+        <span>DESLIZÁ DESPACIO ↓</span>
       </div>
+    </section>
 
-      <div class="hero-col right reveal">
-        <div class="spec-mini">
-          <span>MODELO DESTACADO</span>
-          <strong id="heroActiveName">JOGGER CARGO</strong>
-        </div>
-        <div class="spec-mini">
-          <span>PRECIO MAYORISTA</span>
-          <strong id="heroActivePrice">$27.900 ARS</strong>
-        </div>
-        <div class="hero-switcher" id="heroSwitcher">
-          <button class="switch-chip active" data-garment="0">#1 JOGGER</button>
-          <button class="switch-chip" data-garment="1">#2 WIDE LEG</button>
-          <button class="switch-chip" data-garment="2">#3 BLAZER</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="scroll-cue">DESLIZÁ DESPACIO ↓</div>
-  </section>
-
-  <!-- TIENDA / CATÁLOGO EDITORIAL -->
-  <section class="section store-section" id="tienda">
-    <div class="store-header reveal">
-      <div>
-        <span class="mono-label">CATÁLOGO OFICIAL · PRECIOS EN ARS</span>
-        <h2 class="display-title">Tienda</h2>
-      </div>
-      <div class="filters" id="categoryFilters"></div>
-    </div>
-
-    <div class="product-grid" id="productGrid"></div>
-  </section>
-
-  <!-- TALLER & CONTADOR ANIMADO -->
-  <section class="section atelier-section" id="taller">
-    <div class="atelier-grid">
-      <div class="atelier-visual reveal">
-        <canvas id="atelierCanvas"></canvas>
-        <div class="atelier-caption">
-          <span>SIMULACIÓN DE TEJIDO EN TIEMPO REAL</span>
-          <span>480 GSM · ALGODÓN & DENIM</span>
-        </div>
-      </div>
-
-      <div class="atelier-copy reveal">
-        <span class="mono-label">CONFECCIÓN & DISTRIBUCIÓN</span>
-        <h3 class="atelier-title">Despacio en el corte, ágil en tu local.</h3>
-        <div class="counter-display" id="atelierCounter">00:00</div>
-        <p class="atelier-text">
-          Cada curva de talle y cada costura se controla antes de salir a distribución mayorista. Stock rotativo para Hombre, Dama, Niños y Accesorios con despacho rápido.
+    <!-- ACTO II: SCROLLYTELLING MANIFIESTO -->
+    <section class="panel manifesto-panel" id="acto-manifiesto">
+      <div class="manifesto-content gs-reveal">
+        <span class="tag-mono">02 / CONSTRUCCIÓN TEXTIL</span>
+        <h2 class="manifesto-title">
+          Diseñado para durar en el perchero y rotar en tu local.
+        </h2>
+        <p class="manifesto-copy">
+          Trabajamos curvas de talle reales para Hombre, Dama y Niños. Sin intermediarios: del taller directo a tu comercio con precios competitivos en pesos argentinos.
         </p>
-        <div class="atelier-stats">
-          <div>
+        <div class="manifesto-metrics">
+          <div class="metric">
             <strong>22</strong>
-            <span>ARTÍCULOS ACTIVOS</span>
+            <span>MODELOS ACTIVOS</span>
           </div>
-          <div>
-            <strong>100%</strong>
-            <span>VENTA MAYORISTA</span>
-          </div>
-          <div>
-            <strong>24H</strong>
-            <span>COTIZACIÓN DIRECTA</span>
+          <div class="metric">
+            <strong>24/48H</strong>
+            <span>DESPACHO INMEDIATO</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- BANNER ROJO VIBRANTE (DROP / LISTA MAYORISTA) -->
-  <section class="drop-banner" id="drop">
-    <div class="drop-inner reveal">
-      <span class="mono-label light">LISTA PRIORITARIA MAYORISTA</span>
-      <h2 class="drop-title">
-        Los nuevos ingresos salen pronto. ¿Querés recibir la lista antes que nadie?
-      </h2>
-      <form class="drop-form" id="dropForm">
-        <input type="text" id="clientContact" placeholder="Tu nombre o nombre de tu local" required />
-        <button type="submit">PEDIR ACCESO POR WHATSAPP</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER GIGANTE -->
-  <footer class="site-footer">
-    <div class="footer-meta">
-      <span>DETEX INDUMENTARIA MAYORISTA · CÓRDOBA, ARGENTINA</span>
-      <span>WHATSAPP: +54 9 351 706-6838</span>
-      <span>PRECIOS SUJETOS A CONFIRMACIÓN DE STOCK</span>
-    </div>
-    <div class="footer-wordmark">DETEX.</div>
-  </footer>
-
-  <!-- MODAL FICHA TÉCNICA DE PRENDA (ESTILO ARCHIVO) -->
-  <dialog class="garment-modal" id="garmentModal">
-    <div class="modal-layout">
-      <div class="modal-stage">
-        <div class="modal-view-tabs">
-          <button class="view-tab active" data-view="front">#1 FRENTE</button>
-          <button class="view-tab" data-view="back">#2 DETALLE / DORSO</button>
+    <!-- ACTO III: TIENDA / CATÁLOGO ARCHIVO -->
+    <section class="store-panel" id="acto-tienda">
+      <div class="store-top gs-reveal">
+        <div>
+          <span class="tag-mono">03 / ARCHIVO MAYORISTA · PRECIOS ARS</span>
+          <h2 class="giant-heading">Tienda</h2>
         </div>
-        <div class="modal-preview" id="modalPreview"></div>
-        <div class="modal-shadow"></div>
+        <div class="filter-bar" id="filterBar"></div>
       </div>
 
-      <div class="modal-sheet">
-        <div class="modal-top-bar">
-          <span class="mono-label" id="modalCode">REF · 001</span>
-          <button class="close-x" id="closeModalBtn">CERRAR ✕</button>
-        </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
 
-        <h3 class="modal-title" id="modalTitle">Nombre de Prenda</h3>
-        <div class="modal-price" id="modalPrice">$0</div>
-        <div class="modal-promo" id="modalPromo"></div>
-
-        <div class="size-selector">
-          <span class="mono-label">SELECCIONÁ CURVA / TALLE</span>
-          <div class="sizes" id="sizeButtons">
-            <button type="button" class="size-btn active" data-size="S">S</button>
-            <button type="button" class="size-btn" data-size="M">M</button>
-            <button type="button" class="size-btn" data-size="L">L</button>
-            <button type="button" class="size-btn" data-size="XL">XL</button>
-            <button type="button" class="size-btn" data-size="CURVA COMPLETA">CURVA</button>
+    <!-- ACTO IV: TALLER & CONTADOR -->
+    <section class="atelier-panel" id="acto-taller">
+      <div class="atelier-layout">
+        <div class="atelier-card gs-reveal">
+          <div class="atelier-card-top">
+            <span>ESPECIFICACIÓN TÉCNICA</span>
+            <span>LOTE 2026</span>
+          </div>
+          <div class="atelier-card-mid">
+            <p>Control de costura, calce y densidad antes de cada entrega mayorista.</p>
+          </div>
+          <div class="atelier-card-bot">
+            <span>ALGODÓN 24/1 · DENIM 12 OZ · LYCRA</span>
           </div>
         </div>
 
-        <div class="qty-row">
-          <span class="mono-label">CANTIDAD</span>
-          <div class="qty-controls">
-            <button type="button" id="qtyMinus">−</button>
-            <span id="qtyValue">1</span>
-            <button type="button" id="qtyPlus">+</button>
+        <div class="atelier-info gs-reveal">
+          <span class="tag-mono">04 / TIEMPO DE PRODUCCIÓN POR LOTE</span>
+          <h3 class="atelier-heading">Despacio, a propósito.</h3>
+          <div class="big-timer" id="atelierTimer">00:00</div>
+          <p class="atelier-desc">
+            Cada prenda se clasifica por categoría y curva de talles para agilizar tu reposición semanal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO V: BANNER ROJO & FOOTER -->
+    <section class="red-drop-banner" id="acto-drop">
+      <div class="red-drop-inner gs-reveal">
+        <span class="tag-mono white">05 / LISTA PRIORITARIA DE REPOSICIÓN</span>
+        <h2 class="red-drop-title">
+          Los nuevos ingresos salen pronto. ¿Querés recibir la lista mayorista antes que nadie?
+        </h2>
+        <form class="drop-form" id="dropForm">
+          <input type="text" id="merchantName" placeholder="Tu nombre o nombre de tu local" required />
+          <button type="submit">RECIBIR LISTA POR WHATSAPP ↗</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <span>DETEX INDUMENTARIA MAYORISTA · CÓRDOBA, AR</span>
+        <span>WHATSAPP DIRECTO: +54 9 351 706-6838</span>
+        <span>PRECIOS SUJETOS A CONFIRMACIÓN DE STOCK</span>
+      </div>
+      <div class="footer-monument">DETEX.</div>
+    </footer>
+  </main>
+
+  <!-- MODAL FICHA TÉCNICA ESTILO ARCHIVO -->
+  <dialog class="archive-modal" id="archiveModal">
+    <div class="modal-grid">
+      <div class="modal-visual-col">
+        <div class="modal-tabs">
+          <button type="button" class="m-tab active" data-side="front">#1 VISTA PRINCIPAL</button>
+          <button type="button" class="m-tab" data-side="back">#2 DETALLE / DORSO</button>
+        </div>
+        <div class="modal-stage-box" id="modalStageBox"></div>
+        <div class="modal-floor-oval"></div>
+      </div>
+
+      <div class="modal-data-col">
+        <div class="modal-head">
+          <span class="tag-mono" id="mCode">DTX-001</span>
+          <button type="button" class="modal-close" id="closeModalBtn">CERRAR ✕</button>
+        </div>
+
+        <h3 class="m-title" id="mTitle">Nombre Prenda</h3>
+        <div class="m-price" id="mPrice">$0 ARS</div>
+        <div class="m-promo" id="mPromo"></div>
+
+        <div class="m-block">
+          <span class="tag-mono">SELECCIONÁ TALLE O CURVA</span>
+          <div class="size-grid" id="mSizes">
+            <button type="button" class="s-chip active" data-size="S">S</button>
+            <button type="button" class="s-chip" data-size="M">M</button>
+            <button type="button" class="s-chip" data-size="L">L</button>
+            <button type="button" class="s-chip" data-size="XL">XL</button>
+            <button type="button" class="s-chip" data-size="CURVA">CURVA</button>
           </div>
         </div>
 
-        <button type="button" class="btn-black-full" id="confirmAddBtn">
+        <div class="m-qty-bar">
+          <span class="tag-mono">UNIDADES</span>
+          <div class="qty-box">
+            <button type="button" id="mMinus">−</button>
+            <span id="mQty">1</span>
+            <button type="button" id="mPlus">+</button>
+          </div>
+        </div>
+
+        <button type="button" class="cta-solid" id="mAddBtn">
           AGREGAR AL PEDIDO MAYORISTA
         </button>
 
-        <!-- Ficha técnica con líneas punteadas -->
-        <dl class="tech-specs" id="modalSpecs"></dl>
+        <dl class="dotted-specs" id="mSpecs"></dl>
       </div>
     </div>
   </dialog>
 
-  <!-- DRAWER CARRITO WHATSAPP -->
-  <aside class="bag-drawer" id="bagDrawer">
-    <div class="bag-header">
+  <!-- DRAWER BOLSA DE PEDIDO -->
+  <aside class="bag-panel" id="bagPanel">
+    <div class="bag-top">
       <span>PEDIDO MAYORISTA</span>
-      <button id="closeBagBtn">CERRAR ✕</button>
+      <button type="button" id="closeBagBtn">CERRAR ✕</button>
     </div>
-    <div class="bag-items" id="bagItems"></div>
-    <div class="bag-footer">
-      <div class="bag-total-row">
+    <div class="bag-list" id="bagList"></div>
+    <div class="bag-bottom">
+      <div class="bag-sum">
         <span>TOTAL ESTIMADO</span>
-        <strong id="bagTotal">$0</strong>
+        <strong id="bagTotal">$0 ARS</strong>
       </div>
-      <p class="bag-note">
-        * La promo de Chomba Worren (2 por $30.000) se calcula automáticamente al llevar pares.
-      </p>
-      <button class="btn-whatsapp" id="sendWhatsappBtn">
+      <p class="bag-hint">* Promo Chomba Worren (2 por $30.000) aplicada automáticamente.</p>
+      <button type="button" class="cta-solid" id="waCheckoutBtn">
         ENVIAR PEDIDO POR WHATSAPP ↗
       </button>
     </div>
   </aside>
-  <div class="backdrop" id="drawerBackdrop"></div>
+  <div class="scrim" id="scrim"></div>
 
-  <!-- Three.js desde CDN oficial -->
+  <!-- Librerías de Nivel Producción: Three.js + GSAP + ScrollTrigger + Lenis -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
